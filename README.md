@@ -122,6 +122,9 @@ save_model/
 
 项目使用 Oxford 102 Flowers 数据集，共 102 个类别、8,189 张图片。数据目录应保持为：
 
+- 数据集页面：`https://www.robots.ox.ac.uk/~vgg/data/flowers/102/`
+- 图片压缩包：`https://www.robots.ox.ac.uk/~vgg/data/flowers/102/102flowers.tgz`
+
 ```text
 data/
 └── flowers-102/
