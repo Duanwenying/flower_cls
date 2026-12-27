@@ -105,6 +105,7 @@ def classes():
                 "index": index,
                 "cn": FLOWER_CN_MAP.get(english_name, english_name),
                 "en": english_name,
+                "image": f"static/atlas/{index + 1:03d}.jpg",
                 "scientific_name": details["scientific_name"],
                 "growth_status": details["growth_status"],
                 "growth_habits": details["growth_habits"],
