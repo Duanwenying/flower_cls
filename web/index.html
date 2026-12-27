@@ -790,6 +790,70 @@
             transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        .result-export {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: #f5f8f3;
+            border: 1px solid rgba(31, 91, 67, 0.12);
+            border-radius: 14px;
+        }
+
+        .result-export-text strong,
+        .result-export-text span {
+            display: block;
+        }
+
+        .result-export-text strong {
+            color: var(--ink);
+            font-size: 0.82rem;
+        }
+
+        .result-export-text span {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .export-card-btn {
+            display: inline-flex;
+            min-height: 38px;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 7px;
+            padding: 0 14px;
+            color: #fffdf8;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: var(--forest);
+            border: 0;
+            border-radius: 10px;
+            box-shadow: 0 7px 16px rgba(31, 91, 67, 0.18);
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .export-card-btn:hover:not(:disabled) {
+            background: var(--forest-deep);
+            transform: translateY(-1px);
+        }
+
+        .export-card-btn:disabled {
+            cursor: wait;
+            opacity: 0.62;
+        }
+
+        .export-card-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
         .batch-panel {
             margin-top: 20px;
             padding: 22px;
@@ -1464,6 +1528,15 @@
                 border-radius: 18px;
             }
 
+            .result-export {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .export-card-btn {
+                justify-content: center;
+            }
+
             .dropzone,
             .result-empty {
                 min-height: 260px;
@@ -1714,6 +1787,26 @@
                             <small>模型概率</small>
                         </div>
                         <div class="top3-list" id="top3List"></div>
+
+                        <div class="result-export">
+                            <div class="result-export-text">
+                                <strong>保存识别卡片</strong>
+                                <span>导出为 PNG 图片，包含图片、类别和 Top3 结果</span>
+                            </div>
+                            <button class="export-card-btn"
+                                id="exportCardBtn" type="button">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M12 3v12"></path>
+                                    <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
+                                    <path d="M5 21h14"></path>
+                                </svg>
+                                <span id="exportCardLabel">保存结果卡片</span>
+                            </button>
+                        </div>
                     </div>
                 </article>
             </section>
@@ -1899,6 +1992,8 @@
         const profileStatus = document.getElementById("profileStatus");
         const profileHabits = document.getElementById("profileHabits");
         const top3List = document.getElementById("top3List");
+        const exportCardBtn = document.getElementById("exportCardBtn");
+        const exportCardLabel = document.getElementById("exportCardLabel");
         const batchBtn = document.getElementById("batchBtn");
         const batchInput = document.getElementById("batchInput");
         const batchPanel = document.getElementById("batchPanel");
@@ -1925,6 +2020,8 @@
         let atlasLoaded = false;
         let atlasLoading = false;
         let atlasReturnFocus = null;
+        let lastResultSnapshot = null;
+        let isExportingCard = false;
 
         function createTextElement(tagName, className, text) {
             const element = document.createElement(tagName);
@@ -2206,6 +2303,7 @@
             resultContent.classList.remove("is-visible");
             resultContent.hidden = true;
             resultPlaceholder.hidden = false;
+            lastResultSnapshot = null;
             top3List.replaceChildren();
             mainClassName.textContent = "—";
             mainConfidence.textContent = "—";
@@ -2444,6 +2542,500 @@
             });
         }
 
+        function roundedRectPath(context, x, y, width, height, radius) {
+            const r = Math.min(radius, width / 2, height / 2);
+            context.beginPath();
+            context.moveTo(x + r, y);
+            context.lineTo(x + width - r, y);
+            context.quadraticCurveTo(x + width, y, x + width, y + r);
+            context.lineTo(x + width, y + height - r);
+            context.quadraticCurveTo(
+                x + width,
+                y + height,
+                x + width - r,
+                y + height
+            );
+            context.lineTo(x + r, y + height);
+            context.quadraticCurveTo(x, y + height, x, y + height - r);
+            context.lineTo(x, y + r);
+            context.quadraticCurveTo(x, y, x + r, y);
+            context.closePath();
+        }
+
+        function fillRoundedRect(
+            context,
+            x,
+            y,
+            width,
+            height,
+            radius,
+            fill,
+            stroke = null,
+            lineWidth = 1
+        ) {
+            roundedRectPath(context, x, y, width, height, radius);
+            context.fillStyle = fill;
+            context.fill();
+            if (stroke) {
+                context.strokeStyle = stroke;
+                context.lineWidth = lineWidth;
+                context.stroke();
+            }
+        }
+
+        function fitCanvasText(context, text, maxWidth) {
+            const source = String(text || "");
+            if (context.measureText(source).width <= maxWidth) {
+                return source;
+            }
+            let result = source;
+            while (
+                result.length > 1 &&
+                context.measureText(`${result}…`).width > maxWidth
+            ) {
+                result = result.slice(0, -1);
+            }
+            return `${result}…`;
+        }
+
+        function wrapCanvasText(context, text, maxWidth, maxLines) {
+            const characters = Array.from(String(text || "").trim());
+            if (characters.length === 0) {
+                return [""];
+            }
+
+            const lines = [];
+            let current = "";
+            for (const character of characters) {
+                const candidate = current + character;
+                if (
+                    current &&
+                    context.measureText(candidate).width > maxWidth
+                ) {
+                    lines.push(current);
+                    if (lines.length === maxLines) {
+                        let shortened = current;
+                        while (
+                            shortened &&
+                            context.measureText(`${shortened}…`).width >
+                                maxWidth
+                        ) {
+                            shortened = shortened.slice(0, -1);
+                        }
+                        lines[maxLines - 1] = `${shortened}…`;
+                        return lines;
+                    }
+                    current = character;
+                } else {
+                    current = candidate;
+                }
+            }
+            if (current) {
+                lines.push(current);
+            }
+            return lines.slice(0, maxLines);
+        }
+
+        function drawImageCover(
+            context,
+            image,
+            x,
+            y,
+            width,
+            height,
+            radius
+        ) {
+            const sourceWidth = image.width;
+            const sourceHeight = image.height;
+            const scale = Math.max(
+                width / sourceWidth,
+                height / sourceHeight
+            );
+            const cropWidth = width / scale;
+            const cropHeight = height / scale;
+            const cropX = (sourceWidth - cropWidth) / 2;
+            const cropY = (sourceHeight - cropHeight) / 2;
+
+            context.save();
+            roundedRectPath(context, x, y, width, height, radius);
+            context.clip();
+            context.drawImage(
+                image,
+                cropX,
+                cropY,
+                cropWidth,
+                cropHeight,
+                x,
+                y,
+                width,
+                height
+            );
+            context.restore();
+        }
+
+        function drawFlowerMark(context, centerX, centerY, radius) {
+            context.save();
+            context.translate(centerX, centerY);
+            context.fillStyle = "rgba(255, 253, 248, 0.9)";
+            for (let index = 0; index < 6; index += 1) {
+                context.save();
+                context.rotate((Math.PI * 2 * index) / 6);
+                context.beginPath();
+                context.ellipse(
+                    0,
+                    -radius * 0.56,
+                    radius * 0.27,
+                    radius * 0.46,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+                context.fill();
+                context.restore();
+            }
+            context.beginPath();
+            context.arc(0, 0, radius * 0.24, 0, Math.PI * 2);
+            context.fillStyle = "#ffe3b8";
+            context.fill();
+            context.restore();
+        }
+
+        function formatCardTime(date) {
+            const pad = (value) => String(value).padStart(2, "0");
+            return [
+                `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
+                `${pad(date.getHours())}:${pad(date.getMinutes())}`,
+            ].join(" ");
+        }
+
+        function sanitizeCardFileName(value) {
+            return (
+                String(value || "flower")
+                    .replace(/[\\/:*?"<>|]+/g, "_")
+                    .replace(/\s+/g, "_")
+                    .slice(0, 48) || "flower"
+            );
+        }
+
+        function renderResultCard(snapshot, image) {
+            const canvas = document.createElement("canvas");
+            canvas.width = 1200;
+            canvas.height = 1720;
+            const context = canvas.getContext("2d");
+            if (!context) {
+                throw new Error("Canvas 2D context unavailable");
+            }
+
+            const sans = '"Microsoft YaHei", "PingFang SC", sans-serif';
+            const serif = '"Songti SC", "SimSun", Georgia, serif';
+            context.imageSmoothingEnabled = true;
+            context.imageSmoothingQuality = "high";
+            context.textBaseline = "top";
+
+            context.fillStyle = "#f5f2e9";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+
+            context.fillStyle = "rgba(141, 170, 147, 0.18)";
+            context.beginPath();
+            context.arc(1110, 20, 250, 0, Math.PI * 2);
+            context.fill();
+            context.fillStyle = "rgba(201, 119, 97, 0.1)";
+            context.beginPath();
+            context.arc(20, 1640, 300, 0, Math.PI * 2);
+            context.fill();
+
+            fillRoundedRect(context, 60, 55, 1080, 170, 28, "#1f5b43");
+            context.fillStyle = "#ffe3b8";
+            context.font = `700 19px ${sans}`;
+            context.fillText(
+                "FLOWERS102 · AI FLOWER CLASSIFICATION",
+                102,
+                91
+            );
+            context.fillStyle = "#fffdf8";
+            context.font = `700 46px ${serif}`;
+            context.fillText("花间识 · 识别结果卡片", 102, 127);
+            context.fillStyle = "rgba(255, 253, 248, 0.82)";
+            context.font = `400 21px ${sans}`;
+            context.fillText(
+                "ResNet18 · exp2 + exp4 概率集成 · 本地离线推理",
+                102,
+                184
+            );
+            drawFlowerMark(context, 1038, 139, 48);
+
+            context.save();
+            context.shadowColor = "rgba(24, 55, 42, 0.18)";
+            context.shadowBlur = 26;
+            context.shadowOffsetY = 10;
+            fillRoundedRect(context, 80, 262, 1040, 520, 28, "#fffdf8");
+            context.restore();
+            drawImageCover(context, image, 92, 274, 1016, 496, 20);
+
+            context.fillStyle = "#6a7a70";
+            context.font = `700 21px ${sans}`;
+            context.fillText("主要类别", 80, 837);
+
+            let titleSize = 68;
+            do {
+                context.font = `700 ${titleSize}px ${sans}`;
+                if (context.measureText(snapshot.mainCn).width <= 770) {
+                    break;
+                }
+                titleSize -= 2;
+            } while (titleSize > 38);
+            context.fillStyle = "#1c3428";
+            context.fillText(snapshot.mainCn, 80, 872);
+
+            context.fillStyle = "#1f5b43";
+            context.font = `700 29px ${sans}`;
+            context.fillText(
+                fitCanvasText(context, snapshot.mainEn, 760),
+                80,
+                957
+            );
+
+            fillRoundedRect(context, 900, 845, 220, 118, 22, "#1f5b43");
+            context.fillStyle = "#fffdf8";
+            context.textAlign = "center";
+            context.font = `700 39px Georgia, serif`;
+            context.fillText(
+                `${snapshot.confidence.toFixed(2)}%`,
+                1010,
+                871
+            );
+            context.font = `400 18px ${sans}`;
+            context.fillStyle = "rgba(255, 253, 248, 0.78)";
+            context.fillText("置信度", 1010, 923);
+            context.textAlign = "left";
+
+            context.fillStyle = "rgba(32, 64, 47, 0.12)";
+            context.fillRect(80, 1018, 1040, 1);
+
+            context.fillStyle = "#1c3428";
+            context.font = `700 23px ${sans}`;
+            context.fillText("Top3 候选类别", 80, 1041);
+            context.textAlign = "right";
+            context.fillStyle = "#6a7a70";
+            context.font = `400 18px ${sans}`;
+            context.fillText("模型概率", 1120, 1046);
+            context.textAlign = "left";
+
+            const topItems = snapshot.top3.slice(0, 3);
+            topItems.forEach((item, index) => {
+                const y = 1076 + index * 84;
+                fillRoundedRect(
+                    context,
+                    80,
+                    y,
+                    1040,
+                    68,
+                    16,
+                    "#fffdf8",
+                    "rgba(32, 64, 47, 0.1)",
+                    1
+                );
+                context.beginPath();
+                context.arc(112, y + 34, 17, 0, Math.PI * 2);
+                context.fillStyle = "#e1ebe2";
+                context.fill();
+                context.fillStyle = "#1f5b43";
+                context.font = `700 16px Georgia, serif`;
+                context.textAlign = "center";
+                context.fillText(String(index + 1), 112, y + 23);
+                context.textAlign = "left";
+
+                const displayName = formatBilingualName(item.cn, item.en);
+                context.fillStyle = "#1c3428";
+                context.font = `700 23px ${sans}`;
+                context.fillText(
+                    fitCanvasText(context, displayName, 720),
+                    142,
+                    y + 14
+                );
+                context.fillStyle = "#1f5b43";
+                context.font = `700 23px Georgia, serif`;
+                context.textAlign = "right";
+                context.fillText(
+                    `${Number(item.confidence).toFixed(2)}%`,
+                    1095,
+                    y + 14
+                );
+                context.textAlign = "left";
+
+                fillRoundedRect(
+                    context,
+                    142,
+                    y + 48,
+                    952,
+                    8,
+                    4,
+                    "#e4ebe4"
+                );
+                const fillWidth =
+                    9.52 *
+                    Math.max(0, Math.min(100, Number(item.confidence) || 0));
+                if (fillWidth > 0) {
+                    fillRoundedRect(
+                        context,
+                        142,
+                        y + 48,
+                        fillWidth,
+                        8,
+                        4,
+                        "#4f8a5b"
+                    );
+                }
+            });
+
+            fillRoundedRect(
+                context,
+                80,
+                1342,
+                1040,
+                288,
+                22,
+                "#fffdf8",
+                "rgba(32, 64, 47, 0.1)",
+                1
+            );
+            context.fillStyle = "#1c3428";
+            context.font = `700 24px ${sans}`;
+            context.fillText("花种资料", 108, 1370);
+
+            context.fillStyle = "#6a7a70";
+            context.font = `400 20px ${sans}`;
+            context.fillText("拉丁学名", 108, 1412);
+            context.fillStyle = "#1c3428";
+            context.font = `italic 600 20px Georgia, serif`;
+            context.fillText(
+                fitCanvasText(
+                    context,
+                    snapshot.scientificName || "暂无拉丁学名",
+                    840
+                ),
+                230,
+                1412
+            );
+
+            const profileRows = [
+                ["生长状态", snapshot.growthStatus, 1455],
+                ["生长习性", snapshot.growthHabits, 1533],
+            ];
+            profileRows.forEach(([label, content, y]) => {
+                context.fillStyle = "#6a7a70";
+                context.font = `400 20px ${sans}`;
+                context.fillText(label, 108, y);
+                context.fillStyle = "#4d6054";
+                context.font = `400 20px ${sans}`;
+                const lines = wrapCanvasText(context, content, 850, 2);
+                lines.forEach((line, index) => {
+                    context.fillText(line, 230, y + index * 28);
+                });
+            });
+
+            context.fillStyle = "rgba(32, 64, 47, 0.12)";
+            context.fillRect(80, 1654, 1040, 1);
+            context.fillStyle = "#6a7a70";
+            context.font = `400 17px ${sans}`;
+            context.fillText(
+                fitCanvasText(
+                    context,
+                    `文件：${snapshot.fileName} · 图片与结果仅保存在本机`,
+                    780
+                ),
+                80,
+                1675
+            );
+            context.textAlign = "right";
+            context.fillText(
+                formatCardTime(snapshot.recognizedAt),
+                1120,
+                1675
+            );
+            context.textAlign = "left";
+
+            return canvas;
+        }
+
+        async function loadImageForCard(file) {
+            if ("createImageBitmap" in window) {
+                try {
+                    return await createImageBitmap(file);
+                } catch (error) {
+                    // Fall back to HTMLImageElement below.
+                }
+            }
+
+            return new Promise((resolve, reject) => {
+                const objectUrl = URL.createObjectURL(file);
+                const image = new Image();
+                image.onload = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    resolve(image);
+                };
+                image.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error("Unable to decode image"));
+                };
+                image.src = objectUrl;
+            });
+        }
+
+        function canvasToPngBlob(canvas) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob((blob) => {
+                    if (blob) {
+                        resolve(blob);
+                    } else {
+                        reject(new Error("Unable to create PNG"));
+                    }
+                }, "image/png");
+            });
+        }
+
+        async function exportResultCard() {
+            if (
+                !lastResultSnapshot ||
+                !selectedFile ||
+                isExportingCard
+            ) {
+                showError("请先完成一次花卉识别，再保存结果卡片。");
+                return;
+            }
+
+            clearError();
+            isExportingCard = true;
+            exportCardBtn.disabled = true;
+            exportCardLabel.textContent = "生成中...";
+
+            try {
+                const snapshot = lastResultSnapshot;
+                const image = await loadImageForCard(selectedFile);
+                const canvas = renderResultCard(snapshot, image);
+                if (typeof image.close === "function") {
+                    image.close();
+                }
+                const blob = await canvasToPngBlob(canvas);
+                const downloadUrl = URL.createObjectURL(blob);
+                const stamp = formatCardTime(snapshot.recognizedAt)
+                    .replace(/[-: ]/g, "");
+                const link = document.createElement("a");
+                link.href = downloadUrl;
+                link.download = `flower_card_${sanitizeCardFileName(snapshot.mainEn)}_${stamp}.png`;
+                document.body.append(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+            } catch (error) {
+                showError("结果卡片生成失败，请重新识别后再试。");
+            } finally {
+                isExportingCard = false;
+                exportCardBtn.disabled = false;
+                exportCardLabel.textContent = "保存结果卡片";
+            }
+        }
+
         function renderResult(data) {
             const mainCn =
                 data.main_name ??
@@ -2468,6 +3060,20 @@
             profileStatus.textContent = growthStatus;
             profileHabits.textContent = growthHabits;
             renderTop3(top3);
+            lastResultSnapshot = {
+                mainCn,
+                mainEn,
+                confidence,
+                top3: top3.map((item) => ({ ...item })),
+                scientificName,
+                growthStatus,
+                growthHabits,
+                fileName:
+                    selectedFile?.name ||
+                    fileName.textContent.trim() ||
+                    "flower-image",
+                recognizedAt: new Date(),
+            };
 
             resultPlaceholder.hidden = true;
             resultContent.hidden = false;
@@ -2799,6 +3405,7 @@
 
         recognizeBtn.addEventListener("click", recognizeFlower);
         resetBtn.addEventListener("click", resetPage);
+        exportCardBtn.addEventListener("click", exportResultCard);
 
         atlasBtn.addEventListener("click", openAtlas);
         atlasCloseBtn.addEventListener("click", closeAtlas);
