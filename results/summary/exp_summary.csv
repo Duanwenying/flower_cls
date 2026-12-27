@@ -1,0 +1,6 @@
+﻿experiment,mode,seed,epochs,best_epoch,best_val_acc,test_acc,macro_f1,errors,total_time_sec
+exp0,full,42,10,10,58.88,57.85,53.96,518,476.52
+exp1,freeze,42,10,9,87.3,88.45,87.91,142,623.7
+exp2,layer4,42,10,9,96.5,96.66,96.45,41,590.85
+exp3,freeze,2025,10,10,88.27,88.45,87.3,142,513.58
+exp4,layer4,2025,10,9,96.91,96.58,96.27,42,627.2

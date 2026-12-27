@@ -1,0 +1,35 @@
+image_path,true_label,true_name,predicted_label,predicted_name,confidence
+data/flowers-102/jpg/image_04413.jpg,89,canna lily,71,azalea,0.513875
+data/flowers-102/jpg/image_02615.jpg,83,columbine,17,peruvian lily,0.741870
+data/flowers-102/jpg/image_05680.jpg,3,sweet pea,90,hippeastrum,0.566752
+data/flowers-102/jpg/image_07869.jpg,98,bromelia,72,water lily,0.531190
+data/flowers-102/jpg/image_02666.jpg,57,geranium,55,bishop of llandaff,0.270714
+data/flowers-102/jpg/image_06334.jpg,49,common dandelion,11,colt's foot,0.625758
+data/flowers-102/jpg/image_02412.jpg,42,sword lily,100,trumpet creeper,0.398284
+data/flowers-102/jpg/image_04830.jpg,90,hippeastrum,80,frangipani,0.464821
+data/flowers-102/jpg/image_04459.jpg,89,canna lily,3,sweet pea,0.875201
+data/flowers-102/jpg/image_06616.jpg,2,canterbury bells,66,spring crocus,0.655264
+data/flowers-102/jpg/image_07942.jpg,100,trumpet creeper,10,snapdragon,0.986375
+data/flowers-102/jpg/image_07132.jpg,44,bolero deep blue,27,stemless gentian,0.423780
+data/flowers-102/jpg/image_07734.jpg,96,mallow,95,camellia,0.613842
+data/flowers-102/jpg/image_00487.jpg,87,cyclamen,92,ball moss,0.313572
+data/flowers-102/jpg/image_07620.jpg,95,camellia,77,lotus,0.364421
+data/flowers-102/jpg/image_06495.jpg,25,corn poppy,19,giant white arum lily,0.237935
+data/flowers-102/jpg/image_04570.jpg,39,lenten rose,95,camellia,0.753602
+data/flowers-102/jpg/image_04637.jpg,47,buttercup,88,watercress,0.310015
+data/flowers-102/jpg/image_07681.jpg,95,camellia,96,mallow,0.903565
+data/flowers-102/jpg/image_06399.jpg,8,monkshood,32,love in the mist,0.216544
+data/flowers-102/jpg/image_04448.jpg,89,canna lily,42,sword lily,0.719615
+data/flowers-102/jpg/image_01245.jpg,73,rose,7,bird of paradise,0.242701
+data/flowers-102/jpg/image_03535.jpg,29,sweet william,30,carnation,0.676740
+data/flowers-102/jpg/image_07303.jpg,92,ball moss,93,foxglove,0.999909
+data/flowers-102/jpg/image_08186.jpg,61,japanese anemone,39,lenten rose,0.902510
+data/flowers-102/jpg/image_07684.jpg,95,camellia,96,mallow,0.868685
+data/flowers-102/jpg/image_04440.jpg,89,canna lily,42,sword lily,0.535171
+data/flowers-102/jpg/image_05658.jpg,3,sweet pea,90,hippeastrum,0.680587
+data/flowers-102/jpg/image_00515.jpg,87,cyclamen,19,giant white arum lily,0.982005
+data/flowers-102/jpg/image_01223.jpg,73,rose,100,trumpet creeper,0.448682
+data/flowers-102/jpg/image_02073.jpg,74,thorn apple,75,morning glory,0.607406
+data/flowers-102/jpg/image_03662.jpg,52,primula,83,columbine,0.369876
+data/flowers-102/jpg/image_01136.jpg,45,wallflower,20,fire lily,0.810344
+data/flowers-102/jpg/image_05667.jpg,3,sweet pea,10,snapdragon,0.790743

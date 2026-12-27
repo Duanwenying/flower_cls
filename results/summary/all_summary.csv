@@ -1,0 +1,7 @@
+﻿model,mode,seed,accuracy,macro_precision,macro_recall,macro_f1,top3_accuracy,errors,test_loss
+exp0,full,42,57.85,63.37,55.46,53.96,77.87,518,1.5289
+exp1,freeze,42,88.45,89.98,88.37,87.91,96.18,142,0.4634
+exp2,layer4,42,96.66,96.66,96.56,96.45,98.86,41,0.1414
+exp3,freeze,2025,88.45,90.93,87.42,87.3,95.61,142,0.4494
+exp4,layer4,2025,96.58,96.55,96.32,96.27,98.7,42,0.1454
+ensemble,ensemble,exp2+exp4,97.23,97.23,96.98,96.97,98.86,34,0.1342

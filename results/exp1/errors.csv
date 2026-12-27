@@ -1,0 +1,143 @@
+image_path,true_label,true_name,predicted_label,predicted_name,confidence
+data/flowers-102/jpg/image_01138.jpg,45,wallflower,83,columbine,0.593185
+data/flowers-102/jpg/image_00293.jpg,72,water lily,79,anthurium,0.628015
+data/flowers-102/jpg/image_02615.jpg,83,columbine,51,wild pansy,0.292284
+data/flowers-102/jpg/image_05595.jpg,31,garden phlox,51,wild pansy,0.291268
+data/flowers-102/jpg/image_05641.jpg,3,sweet pea,87,cyclamen,0.958007
+data/flowers-102/jpg/image_08074.jpg,30,carnation,42,sword lily,0.321284
+data/flowers-102/jpg/image_06557.jpg,49,common dandelion,58,orange dahlia,0.440748
+data/flowers-102/jpg/image_05680.jpg,3,sweet pea,83,columbine,0.288374
+data/flowers-102/jpg/image_01850.jpg,77,lotus,51,wild pansy,0.485441
+data/flowers-102/jpg/image_02390.jpg,42,sword lily,8,monkshood,0.515461
+data/flowers-102/jpg/image_07745.jpg,96,mallow,15,globe-flower,0.748167
+data/flowers-102/jpg/image_07869.jpg,98,bromelia,72,water lily,0.612473
+data/flowers-102/jpg/image_05568.jpg,65,osteospermum,33,mexican aster,0.476711
+data/flowers-102/jpg/image_02623.jpg,83,columbine,56,gaura,0.212429
+data/flowers-102/jpg/image_01838.jpg,77,lotus,80,frangipani,0.521854
+data/flowers-102/jpg/image_02441.jpg,42,sword lily,50,petunia,0.234778
+data/flowers-102/jpg/image_02459.jpg,75,morning glory,50,petunia,0.228379
+data/flowers-102/jpg/image_03988.jpg,50,petunia,27,stemless gentian,0.338618
+data/flowers-102/jpg/image_02666.jpg,57,geranium,45,wallflower,0.563263
+data/flowers-102/jpg/image_06305.jpg,49,common dandelion,11,colt's foot,0.619286
+data/flowers-102/jpg/image_01512.jpg,43,poinsettia,80,frangipani,0.446658
+data/flowers-102/jpg/image_02356.jpg,42,sword lily,27,stemless gentian,0.743205
+data/flowers-102/jpg/image_01090.jpg,45,wallflower,80,frangipani,0.293006
+data/flowers-102/jpg/image_07923.jpg,99,blanket flower,70,gazania,0.548870
+data/flowers-102/jpg/image_06334.jpg,49,common dandelion,11,colt's foot,0.919039
+data/flowers-102/jpg/image_02412.jpg,42,sword lily,100,trumpet creeper,0.441912
+data/flowers-102/jpg/image_07876.jpg,98,bromelia,81,clematis,0.485657
+data/flowers-102/jpg/image_05738.jpg,41,daffodil,14,yellow iris,0.556682
+data/flowers-102/jpg/image_02638.jpg,83,columbine,17,peruvian lily,0.700687
+data/flowers-102/jpg/image_01742.jpg,82,hibiscus,50,petunia,0.606060
+data/flowers-102/jpg/image_01725.jpg,82,hibiscus,50,petunia,0.451691
+data/flowers-102/jpg/image_06709.jpg,78,toad lily,101,blackberry lily,0.545994
+data/flowers-102/jpg/image_05430.jpg,53,sunflower,58,orange dahlia,0.240036
+data/flowers-102/jpg/image_04830.jpg,90,hippeastrum,38,siam tulip,0.235150
+data/flowers-102/jpg/image_00784.jpg,80,frangipani,51,wild pansy,0.959404
+data/flowers-102/jpg/image_04779.jpg,84,desert-rose,31,garden phlox,0.237877
+data/flowers-102/jpg/image_04936.jpg,19,giant white arum lily,22,fritillary,0.444043
+data/flowers-102/jpg/image_08076.jpg,30,carnation,50,petunia,0.250020
+data/flowers-102/jpg/image_02515.jpg,75,morning glory,85,tree mallow,0.874298
+data/flowers-102/jpg/image_01122.jpg,45,wallflower,83,columbine,0.310483
+data/flowers-102/jpg/image_00483.jpg,87,cyclamen,92,ball moss,0.286049
+data/flowers-102/jpg/image_00622.jpg,88,watercress,96,mallow,0.395903
+data/flowers-102/jpg/image_06616.jpg,2,canterbury bells,66,spring crocus,0.560376
+data/flowers-102/jpg/image_06324.jpg,49,common dandelion,11,colt's foot,0.645747
+data/flowers-102/jpg/image_03587.jpg,71,azalea,23,red ginger,0.232220
+data/flowers-102/jpg/image_01828.jpg,77,lotus,80,frangipani,0.593059
+data/flowers-102/jpg/image_01810.jpg,82,hibiscus,25,corn poppy,0.265061
+data/flowers-102/jpg/image_05172.jpg,4,english marigold,70,gazania,0.379933
+data/flowers-102/jpg/image_02305.jpg,40,barbeton daisy,48,oxeye daisy,0.187544
+data/flowers-102/jpg/image_07942.jpg,100,trumpet creeper,10,snapdragon,0.806615
+data/flowers-102/jpg/image_07666.jpg,95,camellia,93,foxglove,0.259450
+data/flowers-102/jpg/image_07621.jpg,95,camellia,39,lenten rose,0.608442
+data/flowers-102/jpg/image_03704.jpg,52,primula,88,watercress,0.366967
+data/flowers-102/jpg/image_04400.jpg,35,ruby-lipped cattleya,87,cyclamen,0.530835
+data/flowers-102/jpg/image_02463.jpg,75,morning glory,85,tree mallow,0.527513
+data/flowers-102/jpg/image_07132.jpg,44,bolero deep blue,66,spring crocus,0.204198
+data/flowers-102/jpg/image_07550.jpg,94,bougainvillea,71,azalea,0.233475
+data/flowers-102/jpg/image_07628.jpg,95,camellia,57,geranium,0.681172
+data/flowers-102/jpg/image_05391.jpg,21,pincushion flower,16,purple coneflower,0.277555
+data/flowers-102/jpg/image_01785.jpg,82,hibiscus,50,petunia,0.583254
+data/flowers-102/jpg/image_01240.jpg,73,rose,94,bougainvillea,0.362692
+data/flowers-102/jpg/image_04773.jpg,84,desert-rose,100,trumpet creeper,0.257018
+data/flowers-102/jpg/image_02634.jpg,83,columbine,47,buttercup,0.616065
+data/flowers-102/jpg/image_05828.jpg,37,great masterwort,32,love in the mist,0.424982
+data/flowers-102/jpg/image_07620.jpg,95,camellia,72,water lily,0.588044
+data/flowers-102/jpg/image_05450.jpg,53,sunflower,70,gazania,0.489070
+data/flowers-102/jpg/image_06495.jpg,25,corn poppy,100,trumpet creeper,0.123221
+data/flowers-102/jpg/image_05494.jpg,86,magnolia,80,frangipani,0.636447
+data/flowers-102/jpg/image_02357.jpg,42,sword lily,86,magnolia,0.303168
+data/flowers-102/jpg/image_04254.jpg,17,peruvian lily,88,watercress,0.509887
+data/flowers-102/jpg/image_00090.jpg,76,passion flower,0,pink primrose,0.486606
+data/flowers-102/jpg/image_07681.jpg,95,camellia,96,mallow,0.270535
+data/flowers-102/jpg/image_06399.jpg,8,monkshood,76,passion flower,0.235346
+data/flowers-102/jpg/image_07661.jpg,95,camellia,59,pink-yellow dahlia,0.734612
+data/flowers-102/jpg/image_06916.jpg,30,carnation,31,garden phlox,0.465609
+data/flowers-102/jpg/image_04448.jpg,89,canna lily,42,sword lily,0.265854
+data/flowers-102/jpg/image_06530.jpg,49,common dandelion,58,orange dahlia,0.215080
+data/flowers-102/jpg/image_04950.jpg,19,giant white arum lily,24,grape hyacinth,0.280926
+data/flowers-102/jpg/image_02323.jpg,42,sword lily,87,cyclamen,0.629846
+data/flowers-102/jpg/image_01663.jpg,81,clematis,78,toad lily,0.214449
+data/flowers-102/jpg/image_04879.jpg,90,hippeastrum,17,peruvian lily,0.173121
+data/flowers-102/jpg/image_05206.jpg,4,english marigold,47,buttercup,0.292047
+data/flowers-102/jpg/image_01865.jpg,77,lotus,47,buttercup,0.797326
+data/flowers-102/jpg/image_05639.jpg,3,sweet pea,8,monkshood,0.300765
+data/flowers-102/jpg/image_02419.jpg,42,sword lily,50,petunia,0.544334
+data/flowers-102/jpg/image_04904.jpg,19,giant white arum lily,76,passion flower,0.247232
+data/flowers-102/jpg/image_02427.jpg,42,sword lily,88,watercress,0.416018
+data/flowers-102/jpg/image_00909.jpg,80,frangipani,51,wild pansy,0.529004
+data/flowers-102/jpg/image_06771.jpg,0,pink primrose,54,pelargonium,0.655070
+data/flowers-102/jpg/image_01374.jpg,50,petunia,31,garden phlox,0.565373
+data/flowers-102/jpg/image_05732.jpg,41,daffodil,11,colt's foot,0.584397
+data/flowers-102/jpg/image_05437.jpg,53,sunflower,58,orange dahlia,0.337436
+data/flowers-102/jpg/image_01245.jpg,73,rose,87,cyclamen,0.278216
+data/flowers-102/jpg/image_03535.jpg,29,sweet william,36,cape flower,0.318481
+data/flowers-102/jpg/image_07303.jpg,92,ball moss,93,foxglove,0.794031
+data/flowers-102/jpg/image_01774.jpg,82,hibiscus,31,garden phlox,0.186950
+data/flowers-102/jpg/image_01855.jpg,77,lotus,80,frangipani,0.438055
+data/flowers-102/jpg/image_06897.jpg,30,carnation,72,water lily,0.179240
+data/flowers-102/jpg/image_07611.jpg,95,camellia,73,rose,0.872172
+data/flowers-102/jpg/image_08186.jpg,61,japanese anemone,39,lenten rose,0.410602
+data/flowers-102/jpg/image_01822.jpg,82,hibiscus,85,tree mallow,0.703641
+data/flowers-102/jpg/image_07684.jpg,95,camellia,96,mallow,0.216949
+data/flowers-102/jpg/image_01726.jpg,82,hibiscus,17,peruvian lily,0.229350
+data/flowers-102/jpg/image_04440.jpg,89,canna lily,10,snapdragon,0.307726
+data/flowers-102/jpg/image_02761.jpg,55,bishop of llandaff,58,orange dahlia,0.478078
+data/flowers-102/jpg/image_01743.jpg,82,hibiscus,88,watercress,0.518861
+data/flowers-102/jpg/image_06175.jpg,18,balloon flower,33,mexican aster,0.724132
+data/flowers-102/jpg/image_07770.jpg,97,mexican petunia,50,petunia,0.171930
+data/flowers-102/jpg/image_03204.jpg,64,californian poppy,58,orange dahlia,0.448526
+data/flowers-102/jpg/image_05658.jpg,3,sweet pea,90,hippeastrum,0.591911
+data/flowers-102/jpg/image_03992.jpg,50,petunia,85,tree mallow,0.482638
+data/flowers-102/jpg/image_01795.jpg,82,hibiscus,50,petunia,0.456490
+data/flowers-102/jpg/image_01522.jpg,43,poinsettia,79,anthurium,0.361592
+data/flowers-102/jpg/image_00515.jpg,87,cyclamen,19,giant white arum lily,0.946541
+data/flowers-102/jpg/image_03594.jpg,71,azalea,95,camellia,0.209884
+data/flowers-102/jpg/image_03080.jpg,91,bee balm,76,passion flower,0.679716
+data/flowers-102/jpg/image_01223.jpg,73,rose,100,trumpet creeper,0.422477
+data/flowers-102/jpg/image_07136.jpg,44,bolero deep blue,2,canterbury bells,0.444867
+data/flowers-102/jpg/image_03683.jpg,52,primula,68,windflower,0.340593
+data/flowers-102/jpg/image_06646.jpg,2,canterbury bells,54,pelargonium,0.345618
+data/flowers-102/jpg/image_02420.jpg,42,sword lily,38,siam tulip,0.171530
+data/flowers-102/jpg/image_03239.jpg,64,californian poppy,47,buttercup,0.400893
+data/flowers-102/jpg/image_02073.jpg,74,thorn apple,85,tree mallow,0.267914
+data/flowers-102/jpg/image_07817.jpg,97,mexican petunia,51,wild pansy,0.420405
+data/flowers-102/jpg/image_07752.jpg,97,mexican petunia,81,clematis,0.297852
+data/flowers-102/jpg/image_08153.jpg,61,japanese anemone,68,windflower,0.204772
+data/flowers-102/jpg/image_07622.jpg,95,camellia,77,lotus,0.623884
+data/flowers-102/jpg/image_07698.jpg,96,mallow,88,watercress,0.603224
+data/flowers-102/jpg/image_05656.jpg,3,sweet pea,8,monkshood,0.640610
+data/flowers-102/jpg/image_07690.jpg,96,mallow,67,bearded iris,0.309295
+data/flowers-102/jpg/image_06887.jpg,26,prince of wales feathers,58,orange dahlia,0.398187
+data/flowers-102/jpg/image_01059.jpg,45,wallflower,88,watercress,0.955418
+data/flowers-102/jpg/image_03662.jpg,52,primula,47,buttercup,0.320785
+data/flowers-102/jpg/image_01737.jpg,82,hibiscus,85,tree mallow,0.260480
+data/flowers-102/jpg/image_04864.jpg,90,hippeastrum,88,watercress,0.335452
+data/flowers-102/jpg/image_04894.jpg,90,hippeastrum,82,hibiscus,0.399560
+data/flowers-102/jpg/image_05956.jpg,67,bearded iris,50,petunia,0.773958
+data/flowers-102/jpg/image_03707.jpg,52,primula,88,watercress,0.545854
+data/flowers-102/jpg/image_03845.jpg,16,purple coneflower,70,gazania,0.482384
+data/flowers-102/jpg/image_06760.jpg,0,pink primrose,88,watercress,0.212716
+data/flowers-102/jpg/image_05667.jpg,3,sweet pea,10,snapdragon,0.816353
+data/flowers-102/jpg/image_04837.jpg,90,hippeastrum,51,wild pansy,0.194080

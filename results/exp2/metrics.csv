@@ -1,0 +1,2 @@
+﻿model,accuracy,macro_precision,macro_recall,macro_f1,top3_accuracy,errors,test_loss
+exp2,96.663954,96.657261,96.558878,96.451933,98.860862,41,0.141436

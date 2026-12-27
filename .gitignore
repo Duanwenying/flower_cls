@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.idea/
+.vscode/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 系统与本地环境文件
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# 大型数据集与训练权重不直接提交到普通 Git 仓库
+data/flowers-102/jpg/
+data/flowers-102/*.tgz
+save_model/**/*.pth
+
+# 临时文件
+*.tmp
+*.log

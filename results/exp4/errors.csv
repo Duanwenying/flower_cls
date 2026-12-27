@@ -1,0 +1,43 @@
+image_path,true_label,true_name,predicted_label,predicted_name,confidence
+data/flowers-102/jpg/image_04413.jpg,89,canna lily,71,azalea,0.685169
+data/flowers-102/jpg/image_02615.jpg,83,columbine,17,peruvian lily,0.648350
+data/flowers-102/jpg/image_05680.jpg,3,sweet pea,90,hippeastrum,0.928831
+data/flowers-102/jpg/image_07869.jpg,98,bromelia,72,water lily,0.388826
+data/flowers-102/jpg/image_04403.jpg,89,canna lily,73,rose,0.570061
+data/flowers-102/jpg/image_02666.jpg,57,geranium,55,bishop of llandaff,0.302300
+data/flowers-102/jpg/image_00370.jpg,72,water lily,7,bird of paradise,0.461290
+data/flowers-102/jpg/image_06334.jpg,49,common dandelion,11,colt's foot,0.729050
+data/flowers-102/jpg/image_02412.jpg,42,sword lily,100,trumpet creeper,0.472547
+data/flowers-102/jpg/image_02638.jpg,83,columbine,61,japanese anemone,0.492930
+data/flowers-102/jpg/image_05430.jpg,53,sunflower,58,orange dahlia,0.365092
+data/flowers-102/jpg/image_04830.jpg,90,hippeastrum,80,frangipani,0.560412
+data/flowers-102/jpg/image_04459.jpg,89,canna lily,3,sweet pea,0.834998
+data/flowers-102/jpg/image_06616.jpg,2,canterbury bells,66,spring crocus,0.612783
+data/flowers-102/jpg/image_01810.jpg,82,hibiscus,40,barbeton daisy,0.224705
+data/flowers-102/jpg/image_07942.jpg,100,trumpet creeper,10,snapdragon,0.985297
+data/flowers-102/jpg/image_07734.jpg,96,mallow,95,camellia,0.583794
+data/flowers-102/jpg/image_00487.jpg,87,cyclamen,92,ball moss,0.380198
+data/flowers-102/jpg/image_07620.jpg,95,camellia,77,lotus,0.320986
+data/flowers-102/jpg/image_06495.jpg,25,corn poppy,87,cyclamen,0.132283
+data/flowers-102/jpg/image_04570.jpg,39,lenten rose,95,camellia,0.791806
+data/flowers-102/jpg/image_04637.jpg,47,buttercup,96,mallow,0.465113
+data/flowers-102/jpg/image_07681.jpg,95,camellia,96,mallow,0.978260
+data/flowers-102/jpg/image_06399.jpg,8,monkshood,32,love in the mist,0.337502
+data/flowers-102/jpg/image_04448.jpg,89,canna lily,42,sword lily,0.607093
+data/flowers-102/jpg/image_02427.jpg,42,sword lily,89,canna lily,0.273645
+data/flowers-102/jpg/image_01245.jpg,73,rose,7,bird of paradise,0.324277
+data/flowers-102/jpg/image_03535.jpg,29,sweet william,30,carnation,0.827685
+data/flowers-102/jpg/image_07303.jpg,92,ball moss,93,foxglove,0.999928
+data/flowers-102/jpg/image_08186.jpg,61,japanese anemone,39,lenten rose,0.917996
+data/flowers-102/jpg/image_07684.jpg,95,camellia,96,mallow,0.992212
+data/flowers-102/jpg/image_04440.jpg,89,canna lily,42,sword lily,0.487439
+data/flowers-102/jpg/image_08025.jpg,101,blackberry lily,93,foxglove,0.336522
+data/flowers-102/jpg/image_05658.jpg,3,sweet pea,90,hippeastrum,0.509286
+data/flowers-102/jpg/image_00515.jpg,87,cyclamen,19,giant white arum lily,0.968660
+data/flowers-102/jpg/image_01223.jpg,73,rose,100,trumpet creeper,0.702042
+data/flowers-102/jpg/image_02420.jpg,42,sword lily,38,siam tulip,0.317523
+data/flowers-102/jpg/image_06038.jpg,92,ball moss,85,tree mallow,0.508684
+data/flowers-102/jpg/image_03662.jpg,52,primula,61,japanese anemone,0.197793
+data/flowers-102/jpg/image_01136.jpg,45,wallflower,20,fire lily,0.659452
+data/flowers-102/jpg/image_06760.jpg,0,pink primrose,88,watercress,0.449270
+data/flowers-102/jpg/image_05667.jpg,3,sweet pea,10,snapdragon,0.801221

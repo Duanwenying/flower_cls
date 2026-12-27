@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花卉识别 · Flowers102</title>
+    <style>
+        :root {
+            --paper: #f5f2e9;
+            --paper-deep: #ebe6d9;
+            --card: #fffdf8;
+            --ink: #1c3428;
+            --muted: #6a7a70;
+            --forest: #1f5b43;
+            --forest-deep: #174532;
+            --sage: #8daa93;
+            --sage-soft: #e1ebe2;
+            --clay: #c97761;
+            --line: rgba(32, 64, 47, 0.13);
+            --shadow: 0 18px 50px rgba(35, 55, 43, 0.08);
+            --shadow-small: 0 8px 24px rgba(35, 55, 43, 0.06);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .file-input-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+                "Segoe UI", sans-serif;
+            background-color: var(--paper);
+            background-image: url("bg.jpg");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            line-height: 1.6;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .page-shell {
+            width: min(1180px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 24px 0 38px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(255, 253, 248, 0.28);
+            text-shadow: 0 2px 12px rgba(10, 35, 65, 0.38);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fffdf8;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            color: var(--card);
+            background: var(--forest);
+            border-radius: 12px;
+            box-shadow: 0 7px 18px rgba(31, 91, 67, 0.22);
+        }
+
+        .brand-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .brand strong {
+            display: block;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1.08rem;
+            letter-spacing: 0.03em;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 1px;
+            color: rgba(255, 253, 248, 0.78);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .top-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 253, 248, 0.86);
+            font-size: 0.82rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #6fa17c;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(111, 161, 124, 0.14);
+        }
+
+        .hero {
+            max-width: 760px;
+            padding: 42px 0 30px;
+            text-shadow: 0 2px 18px rgba(10, 35, 65, 0.42);
+            animation: rise 0.55s ease both;
+        }
+
+        .eyebrow {
+            display: block;
+            margin-bottom: 10px;
+            color: #ffe3b8;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0;
+            color: #fffdf8;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+        }
+
+        .hero p {
+            margin: 16px 0 0;
+            color: rgba(255, 253, 248, 0.86);
+            font-size: 1rem;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .panel {
+            padding: 24px;
+            background: rgba(255, 253, 248, 0.89);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            animation: rise 0.55s 0.05s ease both;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 55px rgba(35, 55, 43, 0.11);
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: baseline;
+            gap: 9px;
+        }
+
+        .step {
+            color: var(--clay);
+            font-family: Georgia, serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1.18rem;
+        }
+
+        .panel-hint {
+            color: var(--muted);
+            font-size: 0.78rem;
+            text-align: right;
+        }
+
+        .dropzone {
+            display: flex;
+            min-height: 312px;
+            padding: 22px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            background: #fbf9f3;
+            border: 1.5px dashed #b8c7b9;
+            border-radius: 17px;
+            outline: none;
+            transition:
+                border-color 0.25s ease,
+                background 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .dropzone:hover,
+        .dropzone:focus-visible,
+        .dropzone.is-dragover {
+            background: var(--sage-soft);
+            border-color: var(--forest);
+            transform: translateY(-1px);
+        }
+
+        .dropzone.is-dragover {
+            transform: scale(1.01);
+        }
+
+        .drop-prompt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .upload-emblem {
+            display: grid;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 5px;
+            place-items: center;
+            color: var(--forest);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            box-shadow: var(--shadow-small);
+        }
+
+        .upload-emblem svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .drop-prompt strong {
+            font-size: 0.98rem;
+        }
+
+        .drop-prompt p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .preview {
+            width: 100%;
+        }
+
+        .preview-frame {
+            display: flex;
+            min-height: 225px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 255px;
+            object-fit: contain;
+            border-radius: 13px;
+            box-shadow: 0 12px 30px rgba(31, 55, 42, 0.16);
+        }
+
+        .file-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 11px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 11px;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .file-name {
+            max-width: 270px;
+            overflow: hidden;
+            color: var(--forest);
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 0.62fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            min-height: 47px;
+            padding: 0 17px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .btn-primary {
+            color: #fffdf8;
+            background: var(--forest);
+            box-shadow: 0 9px 20px rgba(31, 91, 67, 0.2);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--forest-deep);
+            box-shadow: 0 12px 24px rgba(31, 91, 67, 0.26);
+        }
+
+        .btn-primary.is-loading::before {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            margin-right: 8px;
+            vertical-align: -2px;
+            content: "";
+            border: 2px solid rgba(255, 253, 248, 0.4);
+            border-top-color: #fffdf8;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        .btn-secondary {
+            color: var(--forest);
+            background: transparent;
+            border-color: #b9c8ba;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--sage-soft);
+        }
+
+        .sample-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px 10px;
+            margin-top: 12px;
+        }
+
+        .sample-title {
+            color: var(--muted);
+            font-size: 0.74rem;
+        }
+
+        .sample-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .sample-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px 3px 3px;
+            color: var(--forest);
+            font-size: 0.72rem;
+            cursor: pointer;
+            background: #f8f5ed;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .sample-chip:hover {
+            background: var(--sage-soft);
+            transform: translateY(-1px);
+        }
+
+        .sample-chip img {
+            width: 24px;
+            height: 24px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .utility-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin-top: 11px;
+        }
+
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            color: var(--forest);
+            font-size: 0.73rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid #b9c8ba;
+            border-radius: 9px;
+            transition: background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .tool-btn:hover:not(:disabled) {
+            background: var(--sage-soft);
+        }
+
+        .tool-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .tool-btn.is-disabled {
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        .tool-btn.is-loading::before {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 5px;
+            vertical-align: -1px;
+            content: "";
+            border: 2px solid rgba(31, 91, 67, 0.25);
+            border-top-color: var(--forest);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        .tool-hint {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .alert {
+            margin-top: 13px;
+            padding: 10px 13px;
+            color: #913f33;
+            font-size: 0.84rem;
+            background: #fff1ec;
+            border: 1px solid #e7b9ad;
+            border-radius: 11px;
+        }
+
+        .result-panel {
+            border-top: 3px solid rgba(31, 91, 67, 0.72);
+        }
+
+        .result-empty {
+            display: flex;
+            min-height: 312px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 28px;
+            color: var(--muted);
+            text-align: center;
+            background: #fbf9f3;
+            border: 1px solid rgba(32, 64, 47, 0.08);
+            border-radius: 17px;
+        }
+
+        .empty-botanical {
+            display: grid;
+            width: 74px;
+            height: 74px;
+            place-items: center;
+            color: var(--sage);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            box-shadow: var(--shadow-small);
+        }
+
+        .empty-botanical svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .result-empty strong {
+            color: var(--ink);
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1rem;
+        }
+
+        .result-empty p {
+            max-width: 280px;
+            margin: 0;
+            font-size: 0.82rem;
+        }
+
+        .result-content {
+            opacity: 0;
+            transform: translateY(9px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .result-content.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-main {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 21px 22px;
+            background: #f5f8f3;
+            border: 1px solid rgba(31, 91, 67, 0.12);
+            border-left: 4px solid var(--forest);
+            border-radius: 16px;
+        }
+
+        .result-label {
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .result-class {
+            max-width: 520px;
+            color: var(--ink);
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: clamp(1.35rem, 2.7vw, 2rem);
+            font-weight: 700;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .result-confidence {
+            display: flex;
+            min-width: 112px;
+            flex: 0 0 auto;
+            flex-direction: column;
+            align-items: center;
+            padding: 11px 14px;
+            color: #fffdf8;
+            background: var(--forest);
+            border-radius: 14px;
+            box-shadow: 0 8px 18px rgba(31, 91, 67, 0.2);
+        }
+
+        .result-confidence span {
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .result-confidence small {
+            margin-top: 4px;
+            font-size: 0.68rem;
+            opacity: 0.78;
+        }
+
+        .flower-profile {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: #fcfaf5;
+            border: 1px solid rgba(32, 64, 47, 0.09);
+            border-radius: 14px;
+        }
+
+        .profile-title {
+            margin-bottom: 9px;
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .profile-grid {
+            display: grid;
+            gap: 7px;
+        }
+
+        .profile-row {
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr);
+            gap: 10px;
+            align-items: start;
+            font-size: 0.8rem;
+        }
+
+        .profile-row span {
+            color: var(--muted);
+        }
+
+        .profile-row strong,
+        .profile-row p {
+            margin: 0;
+            color: var(--ink);
+            font-weight: 600;
+            line-height: 1.65;
+        }
+
+        .profile-row p {
+            font-weight: 400;
+        }
+
+        .top3-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 21px 0 11px;
+            color: var(--ink);
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .top3-heading small {
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        .top3-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .top3-item {
+            padding: 11px 13px;
+            background: #fcfaf5;
+            border: 1px solid rgba(32, 64, 47, 0.09);
+            border-radius: 12px;
+        }
+
+        .top3-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+            font-size: 0.86rem;
+        }
+
+        .top3-name {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .rank {
+            display: inline-grid;
+            width: 21px;
+            height: 21px;
+            flex: 0 0 auto;
+            place-items: center;
+            color: var(--forest);
+            font-family: Georgia, serif;
+            font-size: 0.7rem;
+            background: var(--sage-soft);
+            border-radius: 50%;
+        }
+
+        .top3-value {
+            flex: 0 0 auto;
+            color: var(--forest);
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            height: 6px;
+            overflow: hidden;
+            background: #e4ebe4;
+            border-radius: 99px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--forest), var(--sage));
+            border-radius: inherit;
+            transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .batch-panel {
+            margin-top: 20px;
+            padding: 22px;
+            animation: rise 0.45s ease both;
+        }
+
+        .batch-progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .batch-progress {
+            height: 7px;
+            flex: 1;
+            overflow: hidden;
+            background: #e4ebe4;
+            border-radius: 99px;
+        }
+
+        .batch-progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--forest), var(--sage));
+            border-radius: inherit;
+            transition: width 0.3s ease;
+        }
+
+        .batch-progress-text {
+            min-width: 70px;
+            color: var(--muted);
+            font-size: 0.76rem;
+            text-align: right;
+        }
+
+        .batch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .batch-item {
+            display: flex;
+            gap: 12px;
+            min-width: 0;
+            padding: 12px;
+            background: #fcfaf5;
+            border: 1px solid rgba(32, 64, 47, 0.09);
+            border-radius: 14px;
+        }
+
+        .batch-item img {
+            width: 74px;
+            height: 88px;
+            flex: 0 0 auto;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 14px rgba(35, 55, 43, 0.12);
+        }
+
+        .batch-body {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .batch-file {
+            overflow: hidden;
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 0.68rem;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .batch-class {
+            margin-bottom: 3px;
+            color: var(--ink);
+            font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .batch-conf {
+            margin-bottom: 6px;
+            color: var(--forest);
+            font-family: Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .batch-profile {
+            display: grid;
+            gap: 4px;
+        }
+
+        .batch-profile-row {
+            display: grid;
+            grid-template-columns: 50px minmax(0, 1fr);
+            gap: 6px;
+            align-items: start;
+            font-size: 0.66rem;
+            line-height: 1.45;
+        }
+
+        .batch-profile-row span {
+            color: var(--muted);
+        }
+
+        .batch-profile-row strong,
+        .batch-profile-row p {
+            margin: 0;
+            color: var(--ink);
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .batch-profile-row p {
+            font-weight: 400;
+        }
+
+        .batch-error {
+            color: #913f33;
+            font-size: 0.72rem;
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 20px;
+            padding: 16px 8px;
+            background: rgba(255, 253, 248, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            animation: rise 0.55s 0.1s ease both;
+        }
+
+        .stat {
+            padding: 0 18px;
+            text-align: center;
+            border-right: 1px solid var(--line);
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--forest);
+            font-family: Georgia, "Noto Serif SC", serif;
+            font-size: 1.22rem;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.73rem;
+        }
+
+        .model-card {
+            margin-top: 18px;
+            padding: 17px 20px;
+            background: rgba(255, 253, 248, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            animation: rise 0.55s 0.14s ease both;
+        }
+
+        .model-summary {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 24px;
+        }
+
+        .model-summary h2 {
+            margin: 0;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1.05rem;
+        }
+
+        .model-summary p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .model-details {
+            margin-top: 13px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+        }
+
+        .model-details summary {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--forest);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .model-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .model-details summary::before {
+            content: "+";
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .model-details[open] summary::before {
+            content: "−";
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .experiment-table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+            font-size: 0.76rem;
+        }
+
+        .experiment-table th,
+        .experiment-table td {
+            padding: 7px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(32, 64, 47, 0.08);
+        }
+
+        .experiment-table th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .experiment-table td:nth-child(3),
+        .experiment-table th:nth-child(3) {
+            text-align: right;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: rgba(255, 253, 248, 0.88);
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(10, 35, 65, 0.4);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .batch-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 580px) {
+            body {
+                background-position: 66% center;
+            }
+
+            .page-shell {
+                width: min(100% - 22px, 1180px);
+                padding-top: 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero {
+                padding: 30px 0 22px;
+            }
+
+            .panel {
+                padding: 17px;
+                border-radius: 18px;
+            }
+
+            .dropzone,
+            .result-empty {
+                min-height: 260px;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .result-main {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .result-confidence {
+                width: 100%;
+            }
+
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px 0;
+            }
+
+            .stat:nth-child(2) {
+                border-right: 0;
+            }
+
+            .batch-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-hint {
+                width: 100%;
+                margin-left: 0;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="花卉识别首页">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21c3.8-1.7 6-4.8 6-8.7 0-3.1-1.7-5.7-4.6-7.7L12 3.4l-1.4 1.2C7.7 6.6 6 9.2 6 12.3 6 16.2 8.2 19.3 12 21Z"></path>
+                        <path d="M12 12v7"></path>
+                    </svg>
+                </span>
+                <span>
+                    <strong>花间识</strong>
+                    <small>Flowers102 · ResNet18</small>
+                </span>
+            </a>
+            <div class="top-meta">
+                <span class="status-dot"></span>
+                本地离线推理
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <span class="eyebrow">Botanical Image Classification</span>
+                <h1>花卉识别</h1>
+                <p>
+                    上传一张花卉照片，获取中文类别、Top3 候选与置信度分析。
+                </p>
+            </section>
+
+            <section class="workspace" aria-label="花卉图片上传与识别">
+                <article class="panel upload-panel">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <span class="step">01</span>
+                            <h2>上传图片</h2>
+                        </div>
+                        <span class="panel-hint">拖拽或点击选择</span>
+                    </div>
+
+                    <label class="dropzone" id="dropzone" for="fileInput"
+                        tabindex="0" role="button" aria-label="点击或拖拽上传花卉图片">
+                        <input id="fileInput" type="file"
+                            class="file-input-hidden"
+                            accept="image/jpeg,image/png,image/webp,image/bmp,image/gif"
+                            >
+
+                        <div class="drop-prompt" id="dropPrompt">
+                            <span class="upload-emblem" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 16V4"></path>
+                                    <path d="m7.5 8.5 4.5-4.5 4.5 4.5"></path>
+                                    <path d="M5 16.5v1.7A2.8 2.8 0 0 0 7.8 21h8.4a2.8 2.8 0 0 0 2.8-2.8v-1.7"></path>
+                                </svg>
+                            </span>
+                            <strong>把花卉照片放在这里</strong>
+                            <p>支持 JPG、PNG、WEBP、BMP、GIF</p>
+                        </div>
+
+                        <div class="preview" id="previewWrap" hidden>
+                            <div class="preview-frame">
+                                <img id="previewImage" alt="待识别的花卉图片预览">
+                            </div>
+                            <div class="file-meta">
+                                <span class="file-name" id="fileName"></span>
+                                <span id="fileSize"></span>
+                                <span>点击更换</span>
+                            </div>
+                        </div>
+                    </label>
+
+                    <div class="sample-bar">
+                        <span class="sample-title">试试示例：</span>
+                        <div class="sample-list">
+                            <button class="sample-chip" type="button"
+                                data-src="static/samples/lotus.jpg"
+                                data-name="lotus.jpg">
+                                <img src="static/samples/lotus.jpg" alt="">
+                                <span>荷花</span>
+                            </button>
+                            <button class="sample-chip" type="button"
+                                data-src="static/samples/rose.jpg"
+                                data-name="rose.jpg">
+                                <img src="static/samples/rose.jpg" alt="">
+                                <span>玫瑰</span>
+                            </button>
+                            <button class="sample-chip" type="button"
+                                data-src="static/samples/sunflower.jpg"
+                                data-name="sunflower.jpg">
+                                <img src="static/samples/sunflower.jpg" alt="">
+                                <span>向日葵</span>
+                            </button>
+                            <button class="sample-chip" type="button"
+                                data-src="static/samples/primula.jpg"
+                                data-name="primula.jpg">
+                                <img src="static/samples/primula.jpg" alt="">
+                                <span>报春花</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="utility-row">
+                        <label class="tool-btn" id="batchBtn" for="batchInput">
+                            批量识别
+                        </label>
+                        <span class="tool-hint">支持 Ctrl+V 粘贴，可多次选择追加图片</span>
+                        <input id="batchInput" type="file"
+                            accept="image/jpeg,image/png,image/webp,image/bmp,image/gif"
+                            multiple="multiple" class="file-input-hidden">
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-primary" id="recognizeBtn"
+                            type="button" disabled>
+                            识别花卉
+                        </button>
+                        <button class="btn btn-secondary" id="resetBtn"
+                            type="button" disabled>
+                            重置
+                        </button>
+                    </div>
+
+                    <div class="alert" id="errorBox" role="alert" hidden></div>
+                </article>
+
+                <article class="panel result-panel">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <span class="step">02</span>
+                            <h2>识别结果</h2>
+                        </div>
+                        <span class="panel-hint">exp2 + exp4 集成模型</span>
+                    </div>
+
+                    <div class="result-empty" id="resultPlaceholder">
+                        <span class="empty-botanical" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21c3.8-1.7 6-4.8 6-8.7 0-3.1-1.7-5.7-4.6-7.7L12 3.4l-1.4 1.2C7.7 6.6 6 9.2 6 12.3 6 16.2 8.2 19.3 12 21Z"></path>
+                                <path d="M12 12v7"></path>
+                                <path d="M12 9c1.8 0 3.2 1.2 3.4 3.1C13.6 12.2 12.4 11 12 9Z"></path>
+                            </svg>
+                        </span>
+                        <strong>等待识别的花朵</strong>
+                        <p>完成上传并点击识别后，结果会显示在这里。</p>
+                    </div>
+
+                    <div class="result-content" id="resultContent" hidden
+                        aria-live="polite">
+                        <div class="result-main">
+                            <div>
+                                <div class="result-label">主要类别</div>
+                                <div class="result-class" id="mainClassName">—</div>
+                            </div>
+                            <div class="result-confidence">
+                                <span id="mainConfidence">—</span>
+                                <small>置信度</small>
+                            </div>
+                        </div>
+
+                        <div class="flower-profile">
+                            <div class="profile-title">花种资料</div>
+                            <div class="profile-grid">
+                                <div class="profile-row">
+                                    <span>英文名称</span>
+                                    <strong id="profileEnglish">—</strong>
+                                </div>
+                                <div class="profile-row">
+                                    <span>生长状态</span>
+                                    <p id="profileStatus">—</p>
+                                </div>
+                                <div class="profile-row">
+                                    <span>生长习性</span>
+                                    <p id="profileHabits">—</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="top3-heading">
+                            <span>Top3 候选类别</span>
+                            <small>模型概率</small>
+                        </div>
+                        <div class="top3-list" id="top3List"></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel batch-panel" id="batchPanel" hidden
+                aria-live="polite">
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <span class="step">03</span>
+                        <h2>批量识别结果</h2>
+                    </div>
+                    <button class="tool-btn" id="clearBatchBtn" type="button">
+                        清空
+                    </button>
+                </div>
+                <div class="batch-progress-row">
+                    <div class="batch-progress">
+                        <div class="batch-progress-fill" id="batchProgressFill"></div>
+                    </div>
+                    <span class="batch-progress-text" id="batchProgressText">
+                        0 / 0
+                    </span>
+                </div>
+                <div class="batch-grid" id="batchList"></div>
+            </section>
+
+            <section class="stats-strip" aria-label="模型概要">
+                <div class="stat">
+                    <strong>102</strong>
+                    <span>花卉类别</span>
+                </div>
+                <div class="stat">
+                    <strong>97.23%</strong>
+                    <span>集成测试准确率</span>
+                </div>
+                <div class="stat">
+                    <strong>96.97%</strong>
+                    <span>Macro-F1</span>
+                </div>
+                <div class="stat">
+                    <strong>本地</strong>
+                    <span>离线推理</span>
+                </div>
+            </section>
+
+            <section class="model-card" aria-labelledby="modelTitle">
+                <div class="model-summary">
+                    <div>
+                        <span class="eyebrow">Final Deployment</span>
+                        <h2 id="modelTitle">exp2 + exp4 概率集成</h2>
+                        <p>两模型分别 softmax，按类别概率平均后取 Top3。</p>
+                    </div>
+                </div>
+
+                <details class="model-details">
+                    <summary>查看 exp0 – exp4 对照实验</summary>
+                    <div class="table-wrap">
+                        <table class="experiment-table">
+                            <thead>
+                                <tr>
+                                    <th>实验</th>
+                                    <th>策略</th>
+                                    <th>验证准确率</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>exp0</td>
+                                    <td>Full</td>
+                                    <td>58.88%</td>
+                                    <td>随机初始化 · seed 42</td>
+                                </tr>
+                                <tr>
+                                    <td>exp1</td>
+                                    <td>Freeze</td>
+                                    <td>87.30%</td>
+                                    <td>冻结主干 · seed 42</td>
+                                </tr>
+                                <tr>
+                                    <td>exp2</td>
+                                    <td>Layer4</td>
+                                    <td>96.50%</td>
+                                    <td>集成成员 · seed 42</td>
+                                </tr>
+                                <tr>
+                                    <td>exp3</td>
+                                    <td>Freeze</td>
+                                    <td>88.27%</td>
+                                    <td>重复实验 · seed 2025</td>
+                                </tr>
+                                <tr>
+                                    <td>exp4</td>
+                                    <td>Layer4</td>
+                                    <td>96.91%</td>
+                                    <td>验证最优 · seed 2025</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+        </main>
+
+        <footer class="footer">
+            Flowers102 · ResNet18 · exp2 + exp4 ensemble · local inference
+        </footer>
+    </div>
+
+    <script>
+        "use strict";
+
+        const API_URL = "http://127.0.0.1:5000/predict";
+        const ALLOWED_TYPES = new Set([
+            "image/jpeg",
+            "image/jpg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/gif",
+        ]);
+        const ALLOWED_EXTENSION = /\.(jpe?g|png|webp|bmp|gif)$/i;
+
+        const dropzone = document.getElementById("dropzone");
+        const fileInput = document.getElementById("fileInput");
+        const dropPrompt = document.getElementById("dropPrompt");
+        const previewWrap = document.getElementById("previewWrap");
+        const previewImage = document.getElementById("previewImage");
+        const fileName = document.getElementById("fileName");
+        const fileSize = document.getElementById("fileSize");
+        const recognizeBtn = document.getElementById("recognizeBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const errorBox = document.getElementById("errorBox");
+        const resultPlaceholder = document.getElementById("resultPlaceholder");
+        const resultContent = document.getElementById("resultContent");
+        const mainClassName = document.getElementById("mainClassName");
+        const mainConfidence = document.getElementById("mainConfidence");
+        const profileEnglish = document.getElementById("profileEnglish");
+        const profileStatus = document.getElementById("profileStatus");
+        const profileHabits = document.getElementById("profileHabits");
+        const top3List = document.getElementById("top3List");
+        const batchBtn = document.getElementById("batchBtn");
+        const batchInput = document.getElementById("batchInput");
+        const batchPanel = document.getElementById("batchPanel");
+        const batchList = document.getElementById("batchList");
+        const clearBatchBtn = document.getElementById("clearBatchBtn");
+        const batchProgressFill = document.getElementById("batchProgressFill");
+        const batchProgressText = document.getElementById("batchProgressText");
+
+        let selectedFile = null;
+        let previewUrl = null;
+        let isLoading = false;
+        let isBatchLoading = false;
+        let batchPreviewUrls = [];
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) {
+                return `${bytes} B`;
+            }
+            if (bytes < 1024 * 1024) {
+                return `${(bytes / 1024).toFixed(1)} KB`;
+            }
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function validateImageFile(file) {
+            if (!file) {
+                return "请选择一张花卉图片。";
+            }
+            if (file.size === 0) {
+                return "图片文件为空，请重新选择。";
+            }
+
+            const type = (file.type || "").toLowerCase();
+            const isAllowedType = ALLOWED_TYPES.has(type);
+            const isAllowedExtension = ALLOWED_EXTENSION.test(file.name || "");
+
+            if (!isAllowedType && !(type === "" && isAllowedExtension)) {
+                return "文件格式不支持，请上传 JPG、PNG、WEBP、BMP 或 GIF 图片。";
+            }
+            return "";
+        }
+
+        function ensureFileName(file, fallbackStem = "image") {
+            if (!file || file.name) {
+                return file;
+            }
+            const type = file.type || "image/png";
+            const extension =
+                type === "image/jpeg" ? "jpg" : type.split("/")[1] || "png";
+            return new File(
+                [file],
+                `${fallbackStem}.${extension}`,
+                { type }
+            );
+        }
+
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.hidden = false;
+        }
+
+        function clearError() {
+            errorBox.textContent = "";
+            errorBox.hidden = true;
+        }
+
+        function hideResult() {
+            resultContent.classList.remove("is-visible");
+            resultContent.hidden = true;
+            resultPlaceholder.hidden = false;
+            top3List.replaceChildren();
+            mainClassName.textContent = "—";
+            mainConfidence.textContent = "—";
+            profileEnglish.textContent = "—";
+            profileStatus.textContent = "—";
+            profileHabits.textContent = "—";
+        }
+
+        function updateControls() {
+            const busy = isLoading || isBatchLoading;
+            recognizeBtn.disabled = busy || !selectedFile;
+            resetBtn.disabled = busy || !selectedFile;
+            batchInput.disabled = busy;
+            batchBtn.classList.toggle("is-disabled", busy);
+        }
+
+        function setLoading(loading) {
+            isLoading = loading;
+            recognizeBtn.classList.toggle("is-loading", loading);
+            recognizeBtn.textContent = loading ? "识别中..." : "识别花卉";
+            recognizeBtn.setAttribute("aria-busy", String(loading));
+            updateControls();
+        }
+
+        function setBatchLoading(loading) {
+            isBatchLoading = loading;
+            batchBtn.classList.toggle("is-loading", loading);
+            batchBtn.textContent = loading ? "批量识别中..." : "批量识别";
+            updateControls();
+        }
+
+        function handleFile(file) {
+            file = ensureFileName(file);
+            const error = validateImageFile(file);
+            if (error) {
+                showError(error);
+                return;
+            }
+
+            clearError();
+            selectedFile = file;
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+            }
+            previewUrl = URL.createObjectURL(file);
+            previewImage.src = previewUrl;
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+
+            dropPrompt.hidden = true;
+            previewWrap.hidden = false;
+            updateControls();
+            hideResult();
+        }
+
+        function resetPage() {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            selectedFile = null;
+            fileInput.value = "";
+            previewImage.removeAttribute("src");
+            dropPrompt.hidden = false;
+            previewWrap.hidden = true;
+            recognizeBtn.disabled = true;
+            resetBtn.disabled = true;
+            recognizeBtn.classList.remove("is-loading");
+            recognizeBtn.textContent = "识别花卉";
+            recognizeBtn.setAttribute("aria-busy", "false");
+            clearError();
+            hideResult();
+            updateControls();
+        }
+
+        function toPercent(value) {
+            if (typeof value === "string") {
+                const trimmed = value.trim();
+                if (trimmed.endsWith("%")) {
+                    const percent = Number.parseFloat(trimmed);
+                    return Number.isFinite(percent)
+                        ? Math.min(100, Math.max(0, percent))
+                        : 0;
+                }
+            }
+
+            const number = Number(value);
+            if (!Number.isFinite(number)) {
+                return 0;
+            }
+            return Math.min(100, Math.max(0, number));
+        }
+
+        function formatPercent(percent) {
+            return `${percent.toFixed(2)}%`;
+        }
+
+        function formatBilingualName(cn, en) {
+            const cnText =
+                cn === undefined || cn === null ? "" : String(cn).trim();
+            const enText =
+                en === undefined || en === null ? "" : String(en).trim();
+
+            if (cnText && enText) {
+                return `${cnText}（${enText}）`;
+            }
+            return cnText || enText || "未知类别";
+        }
+
+        function formatEnglishWithScientific(englishName, scientificName) {
+            const enText = String(englishName || "").trim();
+            const scienceText = String(scientificName || "").trim();
+            const displayEnglish = enText
+                ? enText.charAt(0).toUpperCase() + enText.slice(1)
+                : "Unknown";
+
+            if (scienceText) {
+                return `${displayEnglish} (${scienceText})`;
+            }
+            return displayEnglish;
+        }
+
+        function normalizeTop3(rawTop3, mainCn, mainEn, mainConfidenceValue) {
+            let items = [];
+
+            if (Array.isArray(rawTop3)) {
+                items = rawTop3.map((item) => {
+                    if (Array.isArray(item)) {
+                        return {
+                            cn: item[0],
+                            en: "",
+                            confidence: toPercent(item[1]),
+                        };
+                    }
+                    if (item && typeof item === "object") {
+                        return {
+                            cn:
+                                item.cn ??
+                                item.class_name ??
+                                item.className ??
+                                item.name ??
+                                item.label,
+                            en:
+                                item.en ??
+                                item.en_name ??
+                                item.english_name ??
+                                "",
+                            confidence: toPercent(
+                                item.conf ??
+                                item.confidence ??
+                                item.probability ??
+                                item.prob ??
+                                item.score
+                            ),
+                        };
+                    }
+                    return null;
+                });
+            } else if (rawTop3 && typeof rawTop3 === "object") {
+                items = Object.entries(rawTop3).map(([name, confidence]) => ({
+                    cn: name,
+                    en: "",
+                    confidence: toPercent(confidence),
+                }));
+            }
+
+            items = items.filter(
+                (item) =>
+                    item &&
+                    ((item.cn !== undefined && item.cn !== null) ||
+                        (item.en !== undefined && item.en !== null))
+            );
+
+            if (items.length === 0) {
+                items.push({
+                    cn: mainCn,
+                    en: mainEn,
+                    confidence: mainConfidenceValue,
+                });
+            }
+
+            return items.slice(0, 3).map((item) => ({
+                cn: String(item.cn ?? ""),
+                en: String(item.en ?? ""),
+                confidence: toPercent(item.confidence),
+            }));
+        }
+
+        function renderTop3(items) {
+            top3List.replaceChildren();
+
+            items.forEach((item, index) => {
+                const row = document.createElement("div");
+                row.className = "top3-item";
+
+                const head = document.createElement("div");
+                head.className = "top3-head";
+
+                const nameWrap = document.createElement("div");
+                nameWrap.className = "top3-name";
+
+                const rank = document.createElement("span");
+                rank.className = "rank";
+                rank.textContent = String(index + 1);
+
+                const name = document.createElement("span");
+                name.textContent = formatBilingualName(item.cn, item.en);
+
+                const value = document.createElement("span");
+                value.className = "top3-value";
+                value.textContent = formatPercent(item.confidence);
+
+                const track = document.createElement("div");
+                track.className = "progress-track";
+                track.setAttribute("role", "progressbar");
+                track.setAttribute("aria-valuemin", "0");
+                track.setAttribute("aria-valuemax", "100");
+                track.setAttribute("aria-valuenow", item.confidence.toFixed(2));
+
+                const fill = document.createElement("div");
+                fill.className = "progress-fill";
+
+                nameWrap.append(rank, name);
+                head.append(nameWrap, value);
+                track.append(fill);
+                row.append(head, track);
+                top3List.append(row);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        fill.style.width = `${item.confidence}%`;
+                    });
+                });
+            });
+        }
+
+        function renderResult(data) {
+            const mainCn =
+                data.main_name ??
+                data.class_name ??
+                data.className ??
+                "未知类别";
+            const mainEn = data.main_en ?? "";
+            const confidence = toPercent(data.conf ?? data.confidence ?? 0);
+            const top3 = normalizeTop3(data.top3, mainCn, mainEn, confidence);
+            const scientificName = data.scientific_name ?? "";
+            const growthStatus =
+                data.growth_status ?? "暂无该花种的详细生长状态资料。";
+            const growthHabits =
+                data.growth_habits ?? "暂无该花种的详细生长习性资料。";
+
+            mainClassName.textContent = formatBilingualName(mainCn, mainEn);
+            mainConfidence.textContent = formatPercent(confidence);
+            profileEnglish.textContent = formatEnglishWithScientific(
+                mainEn,
+                scientificName
+            );
+            profileStatus.textContent = growthStatus;
+            profileHabits.textContent = growthHabits;
+            renderTop3(top3);
+
+            resultPlaceholder.hidden = true;
+            resultContent.hidden = false;
+            resultContent.classList.remove("is-visible");
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    resultContent.classList.add("is-visible");
+                });
+            });
+        }
+
+        async function requestPrediction(file) {
+            const formData = new FormData();
+            formData.append("image", file, file.name || "image.png");
+
+            const response = await fetch(API_URL, {
+                method: "POST",
+                body: formData,
+            });
+
+            let data = null;
+            try {
+                data = await response.json();
+            } catch (parseError) {
+                if (!response.ok) {
+                    throw new Error(`识别失败（HTTP ${response.status}）`);
+                }
+                throw new Error("服务返回的数据格式无法解析。");
+            }
+
+            if (!response.ok) {
+                const message =
+                    data?.message ||
+                    data?.error ||
+                    `识别失败（HTTP ${response.status}）`;
+                throw new Error(message);
+            }
+
+            if (!data || typeof data !== "object") {
+                throw new Error("服务返回的数据内容无效。");
+            }
+
+            return data;
+        }
+
+        async function loadSamplePhoto(button) {
+            if (isLoading || isBatchLoading) {
+                return;
+            }
+
+            clearError();
+            try {
+                const response = await fetch(button.dataset.src);
+                if (!response.ok) {
+                    throw new Error("示例图片加载失败");
+                }
+                const blob = await response.blob();
+                const file = new File(
+                    [blob],
+                    button.dataset.name || "sample.jpg",
+                    { type: blob.type || "image/jpeg" }
+                );
+                handleFile(file);
+            } catch (error) {
+                showError("示例图片加载失败，请通过 Flask 页面访问后重试。");
+            }
+        }
+
+        function clearBatchResults() {
+            batchPreviewUrls.forEach((url) => URL.revokeObjectURL(url));
+            batchPreviewUrls = [];
+            batchList.replaceChildren();
+            batchProgressFill.style.width = "0%";
+            batchProgressText.textContent = "0 / 0";
+            batchPanel.hidden = true;
+        }
+
+        function createBatchCard(file) {
+            const item = document.createElement("article");
+            item.className = "batch-item";
+            item.setAttribute("aria-busy", "true");
+
+            const previewUrl = URL.createObjectURL(file);
+            batchPreviewUrls.push(previewUrl);
+
+            const image = document.createElement("img");
+            image.src = previewUrl;
+            image.alt = file.name;
+
+            const body = document.createElement("div");
+            body.className = "batch-body";
+
+            const fileNode = document.createElement("div");
+            fileNode.className = "batch-file";
+            fileNode.textContent = file.name;
+
+            const classNode = document.createElement("div");
+            classNode.className = "batch-class";
+            classNode.textContent = "识别中...";
+
+            const confNode = document.createElement("div");
+            confNode.className = "batch-conf";
+            confNode.textContent = "—";
+
+            const profileNode = document.createElement("div");
+            profileNode.className = "batch-profile";
+
+            body.append(fileNode, classNode, confNode, profileNode);
+            item.append(image, body);
+            return { item, classNode, confNode, profileNode };
+        }
+
+        function fillBatchCard(card, data) {
+            const mainCn =
+                data.main_name ??
+                data.class_name ??
+                data.className ??
+                "未知类别";
+            const mainEn = data.main_en ?? "";
+            const confidence = toPercent(data.conf ?? data.confidence ?? 0);
+            const scientificName = data.scientific_name ?? "";
+            const growthStatus =
+                data.growth_status ?? "暂无该花种的详细生长状态资料。";
+            const growthHabits =
+                data.growth_habits ?? "暂无该花种的详细生长习性资料。";
+
+            card.classNode.textContent = formatBilingualName(mainCn, mainEn);
+            card.confNode.textContent = formatPercent(confidence);
+            card.profileNode.replaceChildren();
+
+            const profileRows = [
+                [
+                    "英文名称",
+                    formatEnglishWithScientific(mainEn, scientificName),
+                ],
+                ["生长状态", growthStatus],
+                ["生长习性", growthHabits],
+            ];
+            profileRows.forEach(([label, value]) => {
+                const row = document.createElement("div");
+                row.className = "batch-profile-row";
+                const labelNode = document.createElement("span");
+                labelNode.textContent = label;
+                const valueNode = document.createElement(
+                    label === "英文名称" ? "strong" : "p"
+                );
+                valueNode.textContent = value;
+                row.append(labelNode, valueNode);
+                card.profileNode.append(row);
+            });
+            card.item.setAttribute("aria-busy", "false");
+        }
+
+        function markBatchCardError(card, error) {
+            card.classNode.textContent = "识别失败";
+            card.confNode.textContent = "";
+            card.profileNode.classList.add("batch-error");
+            card.profileNode.textContent = error?.message || "请求失败";
+            card.item.setAttribute("aria-busy", "false");
+        }
+
+        async function runBatch(files) {
+            if (!files.length || isLoading || isBatchLoading) {
+                return;
+            }
+
+            const validFiles = [];
+            let invalidCount = 0;
+
+            files.forEach((file) => {
+                const normalized = ensureFileName(file, "batch-image");
+                if (validateImageFile(normalized)) {
+                    invalidCount += 1;
+                } else {
+                    validFiles.push(normalized);
+                }
+            });
+
+            clearError();
+
+            if (invalidCount > 0) {
+                showError(`已跳过 ${invalidCount} 个格式不支持的文件。`);
+            }
+            if (validFiles.length === 0) {
+                return;
+            }
+
+            batchPanel.hidden = false;
+            batchProgressFill.style.width = "0%";
+            batchProgressText.textContent = `0 / ${validFiles.length}`;
+            setBatchLoading(true);
+
+            let successCount = 0;
+            let failedCount = 0;
+
+            for (let index = 0; index < validFiles.length; index += 1) {
+                const file = validFiles[index];
+                const card = createBatchCard(file);
+                batchList.append(card.item);
+
+                try {
+                    const data = await requestPrediction(file);
+                    fillBatchCard(card, data);
+                    successCount += 1;
+                } catch (error) {
+                    markBatchCardError(card, error);
+                    failedCount += 1;
+                }
+
+                const processed = index + 1;
+                batchProgressFill.style.width =
+                    `${(processed / validFiles.length) * 100}%`;
+                batchProgressText.textContent =
+                    `${processed} / ${validFiles.length}`;
+            }
+
+            setBatchLoading(false);
+            if (failedCount > 0) {
+                showError(
+                    `批量识别完成：成功 ${successCount} 张，失败 ${failedCount} 张。`
+                );
+            }
+        }
+
+        async function recognizeFlower() {
+            if (!selectedFile || isLoading || isBatchLoading) {
+                return;
+            }
+
+            clearError();
+            hideResult();
+            setLoading(true);
+
+            try {
+                const data = await requestPrediction(selectedFile);
+                renderResult(data);
+            } catch (error) {
+                if (error instanceof TypeError) {
+                    showError(
+                        "无法连接到识别服务，请确认后端已启动并允许跨域访问后重试。"
+                    );
+                } else {
+                    showError(error?.message || "识别失败，请稍后重试。");
+                }
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fileInput.addEventListener("change", (event) => {
+            const file = event.target.files?.[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+
+        dropzone.addEventListener("keydown", (event) => {
+            if (
+                (event.key === "Enter" || event.key === " ") &&
+                event.target === dropzone
+            ) {
+                event.preventDefault();
+                fileInput.click();
+            }
+        });
+
+        ["dragenter", "dragover"].forEach((eventName) => {
+            dropzone.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (event.dataTransfer) {
+                    event.dataTransfer.dropEffect = "copy";
+                }
+                dropzone.classList.add("is-dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach((eventName) => {
+            dropzone.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                dropzone.classList.remove("is-dragover");
+            });
+        });
+
+        dropzone.addEventListener("drop", (event) => {
+            const files = Array.from(event.dataTransfer?.files || []);
+            if (files.length > 1) {
+                runBatch(files);
+            } else if (files.length === 1) {
+                handleFile(files[0]);
+            }
+        });
+
+        document.querySelectorAll(".sample-chip").forEach((button) => {
+            button.addEventListener("click", () => loadSamplePhoto(button));
+        });
+
+        batchInput.addEventListener("change", (event) => {
+            const files = Array.from(event.target.files || []);
+            batchInput.value = "";
+            runBatch(files);
+        });
+
+        clearBatchBtn.addEventListener("click", () => {
+            clearBatchResults();
+            clearError();
+        });
+
+        window.addEventListener("paste", (event) => {
+            if (isLoading || isBatchLoading) {
+                return;
+            }
+            const items = Array.from(event.clipboardData?.items || []);
+            const imageItem = items.find((item) =>
+                (item.type || "").startsWith("image/")
+            );
+            if (!imageItem) {
+                return;
+            }
+            const file = imageItem.getAsFile();
+            if (!file) {
+                return;
+            }
+            event.preventDefault();
+            handleFile(ensureFileName(file, "pasted-image"));
+        });
+
+        recognizeBtn.addEventListener("click", recognizeFlower);
+        resetBtn.addEventListener("click", resetPage);
+
+        window.addEventListener("beforeunload", () => {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+            }
+            batchPreviewUrls.forEach((url) => URL.revokeObjectURL(url));
+        });
+    </script>
+</body>
+</html>

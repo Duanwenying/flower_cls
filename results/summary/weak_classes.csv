@@ -1,0 +1,11 @@
+﻿class_name,support,f1_percent,precision_percent,recall_percent
+sweet pea,8,71.43,83.33,62.5
+camellia,14,81.48,84.62,78.57
+canna lily,13,81.82,100.0,69.23
+trumpet creeper,8,82.35,77.78,87.5
+ball moss,7,85.71,85.71,85.71
+mallow,10,85.71,81.82,90.0
+hippeastrum,12,88.0,84.62,91.67
+giant white arum lily,8,88.89,80.0,100.0
+lenten rose,10,90.0,90.0,90.0
+bolero deep blue,6,90.91,100.0,83.33
