@@ -93,6 +93,26 @@ def health():
     return jsonify({"status": "ok"})
 
 
+@app.route("/classes")
+def classes():
+    """返回 Flowers102 全部类别与花种资料。"""
+    items = []
+    for index, raw_name in enumerate(CLASS_NAMES):
+        english_name = clean_class_name(raw_name)
+        details = get_flower_details(english_name)
+        items.append(
+            {
+                "index": index,
+                "cn": FLOWER_CN_MAP.get(english_name, english_name),
+                "en": english_name,
+                "scientific_name": details["scientific_name"],
+                "growth_status": details["growth_status"],
+                "growth_habits": details["growth_habits"],
+            }
+        )
+    return jsonify({"count": len(items), "classes": items})
+
+
 def read_image(file_storage):
     """校验上传文件并转换为 RGB 图片。"""
     file_bytes = file_storage.read()

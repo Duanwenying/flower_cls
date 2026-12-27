@@ -123,6 +123,43 @@
             text-transform: uppercase;
         }
 
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .atlas-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 7px 14px;
+            color: #fffdf8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: rgba(255, 253, 248, 0.14);
+            border: 1px solid rgba(255, 253, 248, 0.38);
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .atlas-trigger:hover {
+            background: rgba(255, 253, 248, 0.24);
+            border-color: rgba(255, 253, 248, 0.64);
+            transform: translateY(-1px);
+        }
+
+        .atlas-trigger svg {
+            width: 16px;
+            height: 16px;
+        }
+
         .top-meta {
             display: flex;
             align-items: center;
@@ -1007,6 +1044,318 @@
             text-align: right;
         }
 
+        body.atlas-open {
+            overflow: hidden;
+        }
+
+        .atlas-modal {
+            position: fixed;
+            z-index: 90;
+            inset: 0;
+            display: grid;
+            padding: 20px;
+            place-items: center;
+            text-shadow: none;
+        }
+
+        .atlas-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 29, 54, 0.68);
+            backdrop-filter: blur(8px);
+        }
+
+        .atlas-dialog {
+            position: relative;
+            display: flex;
+            width: min(1060px, 100%);
+            height: min(760px, calc(100vh - 40px));
+            min-height: 480px;
+            flex-direction: column;
+            overflow: hidden;
+            background: rgba(247, 245, 238, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 26px;
+            box-shadow: 0 28px 80px rgba(8, 31, 55, 0.34);
+            animation: rise 0.28s ease both;
+        }
+
+        .atlas-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 24px 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .atlas-kicker {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--clay);
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .atlas-header h2 {
+            margin: 0;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1.45rem;
+            line-height: 1.3;
+        }
+
+        .atlas-header p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .atlas-close {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            place-items: center;
+            color: var(--forest);
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            background: #f8f5ed;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .atlas-close:hover {
+            background: var(--sage-soft);
+            transform: rotate(6deg);
+        }
+
+        .atlas-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 24px;
+        }
+
+        .atlas-search {
+            display: flex;
+            min-width: 0;
+            flex: 1;
+            align-items: center;
+            gap: 9px;
+            padding: 0 13px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .atlas-search:focus-within {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(31, 91, 67, 0.1);
+        }
+
+        .atlas-search svg {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            color: var(--sage);
+        }
+
+        .atlas-search input {
+            width: 100%;
+            min-height: 42px;
+            color: var(--ink);
+            background: transparent;
+            border: 0;
+            outline: none;
+        }
+
+        .atlas-search input::placeholder {
+            color: #8a988f;
+        }
+
+        .atlas-count {
+            flex: 0 0 auto;
+            color: var(--muted);
+            font-size: 0.76rem;
+        }
+
+        .atlas-content {
+            display: grid;
+            min-height: 0;
+            flex: 1;
+            grid-template-columns: minmax(230px, 0.78fr) minmax(0, 1.22fr);
+            gap: 14px;
+            padding: 0 24px 22px;
+        }
+
+        .atlas-list,
+        .atlas-detail {
+            min-height: 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(31, 91, 67, 0.3) transparent;
+        }
+
+        .atlas-list {
+            display: grid;
+            align-content: start;
+            gap: 7px;
+            padding-right: 7px;
+        }
+
+        .atlas-item {
+            display: grid;
+            grid-template-columns: 34px minmax(0, 1fr);
+            gap: 9px;
+            align-items: center;
+            width: 100%;
+            padding: 9px 10px;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            background: rgba(255, 253, 248, 0.78);
+            border: 1px solid rgba(32, 64, 47, 0.09);
+            border-radius: 12px;
+            transition:
+                transform 0.18s ease,
+                background 0.18s ease,
+                border-color 0.18s ease;
+        }
+
+        .atlas-item:hover {
+            background: var(--card);
+            border-color: rgba(31, 91, 67, 0.28);
+            transform: translateX(2px);
+        }
+
+        .atlas-item.is-active {
+            background: var(--sage-soft);
+            border-color: rgba(31, 91, 67, 0.42);
+            box-shadow: inset 3px 0 0 var(--forest);
+        }
+
+        .atlas-item-index {
+            color: var(--sage);
+            font-family: Georgia, serif;
+            font-size: 0.72rem;
+            text-align: center;
+        }
+
+        .atlas-item-text {
+            min-width: 0;
+        }
+
+        .atlas-item-text strong,
+        .atlas-item-text small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .atlas-item-text strong {
+            font-size: 0.8rem;
+        }
+
+        .atlas-item-text small {
+            margin-top: 1px;
+            color: var(--muted);
+            font-size: 0.68rem;
+        }
+
+        .atlas-detail {
+            padding: 24px 26px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow-small);
+        }
+
+        .atlas-detail-index {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 4px 9px;
+            color: var(--forest);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            background: var(--sage-soft);
+            border-radius: 99px;
+        }
+
+        .atlas-detail h3 {
+            margin: 0;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: clamp(1.55rem, 3vw, 2.1rem);
+            line-height: 1.25;
+        }
+
+        .atlas-detail-en {
+            margin-top: 5px;
+            color: var(--forest);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .atlas-detail-latin {
+            margin-top: 3px;
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.84rem;
+            font-style: italic;
+        }
+
+        .atlas-detail-rule {
+            height: 1px;
+            margin: 20px 0;
+            background: var(--line);
+        }
+
+        .atlas-detail-section + .atlas-detail-section {
+            margin-top: 18px;
+        }
+
+        .atlas-detail-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 6px;
+            color: var(--ink);
+            font-size: 0.84rem;
+        }
+
+        .atlas-detail-section h4::before {
+            width: 6px;
+            height: 6px;
+            content: "";
+            background: var(--clay);
+            border-radius: 50%;
+        }
+
+        .atlas-detail-section p,
+        .atlas-empty {
+            margin: 0;
+            color: #596b60;
+            font-size: 0.86rem;
+            line-height: 1.8;
+        }
+
+        .atlas-empty {
+            padding: 24px 12px;
+            text-align: center;
+        }
+
         .footer {
             margin-top: 30px;
             color: rgba(255, 253, 248, 0.88);
@@ -1057,6 +1406,53 @@
                 align-items: flex-start;
                 flex-direction: column;
                 gap: 10px;
+            }
+
+            .top-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .atlas-modal {
+                padding: 8px;
+            }
+
+            .atlas-dialog {
+                width: 100%;
+                height: calc(100vh - 16px);
+                min-height: 0;
+                border-radius: 18px;
+            }
+
+            .atlas-header {
+                padding: 18px 16px 13px;
+            }
+
+            .atlas-header h2 {
+                font-size: 1.25rem;
+            }
+
+            .atlas-toolbar {
+                align-items: stretch;
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .atlas-count {
+                padding-left: 2px;
+            }
+
+            .atlas-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(170px, 0.8fr) minmax(0, 1.2fr);
+                gap: 10px;
+                padding: 0 14px 14px;
+            }
+
+            .atlas-detail {
+                padding: 18px;
+                border-radius: 15px;
             }
 
             .hero {
@@ -1134,9 +1530,22 @@
                     <small>Flowers102 · ResNet18</small>
                 </span>
             </a>
-            <div class="top-meta">
-                <span class="status-dot"></span>
-                本地离线推理
+            <div class="top-actions">
+                <button class="atlas-trigger" id="atlasBtn" type="button"
+                    aria-haspopup="dialog" aria-controls="atlasModal">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"></path>
+                        <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"></path>
+                    </svg>
+                    花卉图鉴
+                </button>
+                <div class="top-meta">
+                    <span class="status-dot"></span>
+                    本地离线推理
+                </div>
             </div>
         </header>
 
@@ -1414,10 +1823,54 @@
         </footer>
     </div>
 
+    <div class="atlas-modal" id="atlasModal" hidden>
+        <div class="atlas-backdrop" data-atlas-close></div>
+        <section class="atlas-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="atlasTitle">
+            <header class="atlas-header">
+                <div>
+                    <span class="atlas-kicker">Flowers102 Field Guide</span>
+                    <h2 id="atlasTitle">花卉图鉴</h2>
+                    <p>浏览 102 类花卉，可按中文、英文或拉丁学名检索。</p>
+                </div>
+                <button class="atlas-close" id="atlasCloseBtn" type="button"
+                    aria-label="关闭花卉图鉴">×</button>
+            </header>
+
+            <div class="atlas-toolbar">
+                <label class="atlas-search">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-3.8-3.8"></path>
+                    </svg>
+                    <input id="atlasSearch" type="search"
+                        placeholder="搜索中文名、英文名或拉丁学名"
+                        autocomplete="off"
+                        aria-label="搜索花卉类别">
+                </label>
+                <span class="atlas-count" id="atlasCount">共 102 类</span>
+            </div>
+
+            <div class="atlas-content">
+                <div class="atlas-list" id="atlasList"
+                    aria-label="花卉类别列表"></div>
+                <article class="atlas-detail" id="atlasDetail"
+                    aria-live="polite">
+                    <p class="atlas-empty">正在加载花卉资料…</p>
+                </article>
+            </div>
+        </section>
+    </div>
+
     <script>
         "use strict";
 
-        const API_URL = "http://127.0.0.1:5000/predict";
+        const API_ORIGIN = "http://127.0.0.1:5000";
+        const API_URL = `${API_ORIGIN}/predict`;
+        const CLASSES_URL = `${API_ORIGIN}/classes`;
         const ALLOWED_TYPES = new Set([
             "image/jpeg",
             "image/jpg",
@@ -1453,12 +1906,249 @@
         const clearBatchBtn = document.getElementById("clearBatchBtn");
         const batchProgressFill = document.getElementById("batchProgressFill");
         const batchProgressText = document.getElementById("batchProgressText");
+        const atlasBtn = document.getElementById("atlasBtn");
+        const atlasModal = document.getElementById("atlasModal");
+        const atlasCloseBtn = document.getElementById("atlasCloseBtn");
+        const atlasSearch = document.getElementById("atlasSearch");
+        const atlasCount = document.getElementById("atlasCount");
+        const atlasList = document.getElementById("atlasList");
+        const atlasDetail = document.getElementById("atlasDetail");
 
         let selectedFile = null;
         let previewUrl = null;
         let isLoading = false;
         let isBatchLoading = false;
         let batchPreviewUrls = [];
+        let atlasItems = [];
+        let atlasFilteredItems = [];
+        let atlasActiveIndex = 0;
+        let atlasLoaded = false;
+        let atlasLoading = false;
+        let atlasReturnFocus = null;
+
+        function createTextElement(tagName, className, text) {
+            const element = document.createElement(tagName);
+            if (className) {
+                element.className = className;
+            }
+            element.textContent = text;
+            return element;
+        }
+
+        function renderAtlasDetail(item) {
+            atlasDetail.replaceChildren();
+
+            if (!item) {
+                atlasDetail.append(
+                    createTextElement(
+                        "p",
+                        "atlas-empty",
+                        "没有找到匹配的花卉类别，请更换关键词。"
+                    )
+                );
+                return;
+            }
+
+            atlasDetail.append(
+                createTextElement(
+                    "span",
+                    "atlas-detail-index",
+                    `FLOWERS102 · ${String(item.index + 1).padStart(3, "0")}`
+                ),
+                createTextElement("h3", "", item.cn || item.en || "未知类别"),
+                createTextElement("div", "atlas-detail-en", item.en || "—"),
+                createTextElement(
+                    "div",
+                    "atlas-detail-latin",
+                    item.scientific_name || "暂无拉丁学名"
+                ),
+                createTextElement("div", "atlas-detail-rule")
+            );
+
+            const sections = [
+                ["生长状态", item.growth_status],
+                ["生长习性", item.growth_habits],
+            ];
+            sections.forEach(([title, content]) => {
+                const section = document.createElement("section");
+                section.className = "atlas-detail-section";
+                section.append(
+                    createTextElement("h4", "", title),
+                    createTextElement(
+                        "p",
+                        "",
+                        content || "暂无该花种的详细资料。"
+                    )
+                );
+                atlasDetail.append(section);
+            });
+        }
+
+        function setActiveAtlasItem(index, scrollIntoView = true) {
+            atlasActiveIndex = index;
+            atlasList.querySelectorAll(".atlas-item").forEach((button) => {
+                const isActive = Number(button.dataset.index) === index;
+                button.classList.toggle("is-active", isActive);
+                button.setAttribute("aria-pressed", String(isActive));
+            });
+            const activeItem = atlasFilteredItems.find(
+                (item) => item.index === index
+            );
+            renderAtlasDetail(activeItem);
+
+            if (scrollIntoView) {
+                const activeButton = atlasList.querySelector(
+                    ".atlas-item.is-active"
+                );
+                if (activeButton) {
+                    requestAnimationFrame(() => {
+                        activeButton.scrollIntoView({
+                            block: "nearest",
+                            inline: "nearest",
+                        });
+                    });
+                }
+            }
+        }
+
+        function renderAtlasList() {
+            const query = atlasSearch.value.trim().toLocaleLowerCase();
+            atlasFilteredItems = atlasItems.filter((item) => {
+                const searchText = [
+                    item.cn,
+                    item.en,
+                    item.scientific_name,
+                ]
+                    .join(" ")
+                    .toLocaleLowerCase();
+                return searchText.includes(query);
+            });
+
+            atlasCount.textContent = query
+                ? `找到 ${atlasFilteredItems.length} / ${atlasItems.length} 类`
+                : `共 ${atlasItems.length} 类`;
+            atlasList.replaceChildren();
+
+            if (atlasFilteredItems.length === 0) {
+                atlasList.append(
+                    createTextElement(
+                        "p",
+                        "atlas-empty",
+                        "没有找到匹配的花卉。"
+                    )
+                );
+                renderAtlasDetail(null);
+                return;
+            }
+
+            let activeItem = atlasFilteredItems.find(
+                (item) => item.index === atlasActiveIndex
+            );
+            if (!activeItem) {
+                activeItem = atlasFilteredItems[0];
+                atlasActiveIndex = activeItem.index;
+            }
+
+            atlasFilteredItems.forEach((item) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "atlas-item";
+                button.dataset.index = String(item.index);
+                button.classList.toggle(
+                    "is-active",
+                    item.index === atlasActiveIndex
+                );
+                button.setAttribute(
+                    "aria-pressed",
+                    String(item.index === atlasActiveIndex)
+                );
+
+                button.append(
+                    createTextElement(
+                        "span",
+                        "atlas-item-index",
+                        String(item.index + 1).padStart(3, "0")
+                    )
+                );
+                const textWrap = document.createElement("span");
+                textWrap.className = "atlas-item-text";
+                textWrap.append(
+                    createTextElement("strong", "", item.cn),
+                    createTextElement("small", "", item.en)
+                );
+                button.append(textWrap);
+                button.addEventListener("click", () => {
+                    setActiveAtlasItem(item.index, false);
+                });
+                atlasList.append(button);
+            });
+
+            setActiveAtlasItem(activeItem.index, true);
+        }
+
+        async function loadAtlas() {
+            if (atlasLoaded || atlasLoading) {
+                return;
+            }
+            atlasLoading = true;
+            atlasCount.textContent = "加载中…";
+            atlasList.replaceChildren(
+                createTextElement("p", "atlas-empty", "正在读取花卉图鉴…")
+            );
+            atlasDetail.replaceChildren(
+                createTextElement("p", "atlas-empty", "正在加载花种资料…")
+            );
+
+            try {
+                const response = await fetch(CLASSES_URL);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const data = await response.json();
+                if (!Array.isArray(data.classes) || data.classes.length === 0) {
+                    throw new Error("返回的花卉数据为空");
+                }
+                atlasItems = data.classes;
+                atlasActiveIndex = atlasItems[0].index;
+                atlasLoaded = true;
+                renderAtlasList();
+            } catch (error) {
+                atlasCount.textContent = "加载失败";
+                atlasList.replaceChildren();
+                atlasDetail.replaceChildren(
+                    createTextElement(
+                        "p",
+                        "atlas-empty",
+                        "花卉图鉴加载失败，请确认本地后端已启动后重试。"
+                    )
+                );
+            } finally {
+                atlasLoading = false;
+            }
+        }
+
+        function openAtlas() {
+            atlasReturnFocus = document.activeElement;
+            atlasModal.hidden = false;
+            document.body.classList.add("atlas-open");
+            if (atlasLoaded) {
+                renderAtlasList();
+            } else {
+                loadAtlas();
+            }
+            requestAnimationFrame(() => atlasSearch.focus());
+        }
+
+        function closeAtlas() {
+            if (atlasModal.hidden) {
+                return;
+            }
+            atlasModal.hidden = true;
+            document.body.classList.remove("atlas-open");
+            if (atlasReturnFocus && typeof atlasReturnFocus.focus === "function") {
+                atlasReturnFocus.focus();
+            }
+        }
 
         function formatFileSize(bytes) {
             if (bytes < 1024) {
@@ -2109,6 +2799,22 @@
 
         recognizeBtn.addEventListener("click", recognizeFlower);
         resetBtn.addEventListener("click", resetPage);
+
+        atlasBtn.addEventListener("click", openAtlas);
+        atlasCloseBtn.addEventListener("click", closeAtlas);
+        atlasSearch.addEventListener("input", () => {
+            if (atlasLoaded) {
+                renderAtlasList();
+            }
+        });
+        document.querySelectorAll("[data-atlas-close]").forEach((element) => {
+            element.addEventListener("click", closeAtlas);
+        });
+        window.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !atlasModal.hidden) {
+                closeAtlas();
+            }
+        });
 
         window.addEventListener("beforeunload", () => {
             if (previewUrl) {

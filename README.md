@@ -15,6 +15,7 @@
 - Flask 提供 `POST /predict` 推理接口
 - 单文件前端支持拖拽上传、粘贴图片、示例体验、批量识别和 Top3 概率展示
 - 提供 Flowers102 全部 102 类中英文名称与花种扩展资料
+- 前端内置 102 类花卉图鉴，支持中文、英文和拉丁学名搜索
 
 ## 项目结构
 
@@ -335,11 +336,13 @@ python -m web.app
 python web\app.py
 ```
 
-服务默认监听 `0.0.0.0:5000`，提供页面、健康检查和预测接口：
+服务默认监听 `0.0.0.0:5000`，提供页面、图鉴、健康检查和预测接口：
 
 ```text
 GET  http://127.0.0.1:5000/
+GET  http://127.0.0.1:5000/bg.jpg
 GET  http://127.0.0.1:5000/health
+GET  http://127.0.0.1:5000/classes
 POST http://127.0.0.1:5000/predict
 Content-Type: multipart/form-data
 字段名：image
@@ -348,7 +351,9 @@ Content-Type: multipart/form-data
 后端行为：
 
 - `GET /` 直接返回 `web/index.html`
+- `GET /bg.jpg` 返回页面背景图
 - `GET /health` 返回服务状态
+- `GET /classes` 返回 Flowers102 全部 102 类的名称与花种资料
 - 同时加载 `save_model/exp2/best.pth` 和 `save_model/exp4/best.pth`
 - 两个模型各自对 logits 做 softmax，再对概率求平均
 - 使用与验证/测试完全一致的预处理
@@ -398,6 +403,7 @@ http://127.0.0.1:5000/
 - 主类别显示为“中文名称（英文名称）”
 - Top3 类别、百分比数值和进度条展示
 - 显示全部 102 类花卉的英文名、拉丁学名、生长状态和生长习性卡片
+- 花卉图鉴弹窗支持按中文、英文或拉丁学名搜索，并展示当前类别的完整资料
 - 非图片、空文件、网络异常和服务端错误提示
 - 最终部署说明与默认收起的 exp0～exp4 对照实验表
 
