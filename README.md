@@ -91,6 +91,33 @@ python -m pip install -r requirements.txt
 
 如需 GPU 训练，请先根据本机 CUDA 版本安装对应的 PyTorch 和 torchvision，再安装其他依赖。
 
+## 模型权重
+
+模型权重不直接存放在普通 Git 仓库中，请从 GitHub Releases 下载：
+
+```text
+https://github.com/Duanwenying/flower_cls/releases/tag/v1.0.0
+```
+
+下载 `flower_models.zip` 后，在 `flower_cls` 根目录执行：
+
+```powershell
+Expand-Archive -Path .\flower_models.zip -DestinationPath . -Force
+```
+
+解压后应得到：
+
+```text
+save_model/
+├── exp0/best.pth
+├── exp1/best.pth
+├── exp2/best.pth
+├── exp3/best.pth
+└── exp4/best.pth
+```
+
+文件内容可通过同页的 `SHA256SUMS.txt` 核对。Flask 离线推理需要 `exp2` 和 `exp4` 两组权重，其余三组用于复现实验和评估结果。
+
 ## 数据准备
 
 项目使用 Oxford 102 Flowers 数据集，共 102 个类别、8,189 张图片。数据目录应保持为：
