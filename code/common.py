@@ -60,7 +60,11 @@ def resolve_weights_path(exp, weights=None):
 def load_resnet18(weights_path, device, num_classes=102):
     """加载 ResNet18 权重并返回模型和 checkpoint。"""
     model = build_resnet18(num_classes=num_classes, pretrained=False)
-    checkpoint = torch.load(weights_path, map_location=device)
+    checkpoint = torch.load(
+        weights_path,
+        map_location=device,
+        weights_only=True,
+    )
 
     if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
         state_dict = checkpoint["model_state_dict"]

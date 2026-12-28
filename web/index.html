@@ -139,8 +139,8 @@
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
-            background: rgba(255, 253, 248, 0.14);
-            border: 1px solid rgba(255, 253, 248, 0.38);
+            background: rgba(8, 38, 61, 0.6);
+            border: 1px solid rgba(255, 253, 248, 0.62);
             border-radius: 999px;
             backdrop-filter: blur(8px);
             transition:
@@ -150,9 +150,16 @@
         }
 
         .atlas-trigger:hover {
-            background: rgba(255, 253, 248, 0.24);
+            background: rgba(8, 38, 61, 0.76);
             border-color: rgba(255, 253, 248, 0.64);
             transform: translateY(-1px);
+        }
+
+        .atlas-trigger.is-active {
+            color: var(--forest);
+            background: #fffdf8;
+            border-color: rgba(255, 253, 248, 0.9);
+            box-shadow: 0 6px 18px rgba(9, 35, 55, 0.18);
         }
 
         .atlas-trigger svg {
@@ -160,20 +167,17 @@
             height: 16px;
         }
 
-        .top-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255, 253, 248, 0.86);
-            font-size: 0.82rem;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #6fa17c;
-            border-radius: 50%;
-            box-shadow: 0 0 0 4px rgba(111, 161, 124, 0.14);
+        .reminder-count {
+            display: inline-grid;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            place-items: center;
+            color: #fff;
+            font-size: 0.64rem;
+            font-weight: 800;
+            background: #bd5b47;
+            border-radius: 99px;
         }
 
         .hero {
@@ -790,74 +794,185 @@
             transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .result-export {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            margin-top: 16px;
-            padding: 12px 14px;
-            background: #f5f8f3;
-            border: 1px solid rgba(31, 91, 67, 0.12);
-            border-radius: 14px;
+        .care-module {
+            margin-top: 22px;
+            padding: 20px 22px 22px;
+            opacity: 1;
+            transform: none;
+            animation: none;
         }
 
-        .result-export-text strong,
-        .result-export-text span {
-            display: block;
+        .care-module .panel-heading {
+            margin-bottom: 12px;
         }
 
-        .result-export-text strong {
-            color: var(--ink);
-            font-size: 0.82rem;
-        }
-
-        .result-export-text span {
-            margin-top: 2px;
-            color: var(--muted);
-            font-size: 0.7rem;
-        }
-
-        .export-card-btn {
+        .care-toggle {
             display: inline-flex;
-            min-height: 38px;
+            min-height: 34px;
             flex: 0 0 auto;
             align-items: center;
             gap: 7px;
-            padding: 0 14px;
-            color: #fffdf8;
-            font-size: 0.76rem;
-            font-weight: 700;
+            padding: 0 10px;
+            color: inherit;
             cursor: pointer;
-            background: var(--forest);
-            border: 0;
-            border-radius: 10px;
-            box-shadow: 0 7px 16px rgba(31, 91, 67, 0.18);
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease,
-                opacity 0.2s ease;
+            background: #f5f8f3;
+            border: 1px solid rgba(31, 91, 67, 0.12);
+            border-radius: 99px;
         }
 
-        .export-card-btn:hover:not(:disabled) {
-            background: var(--forest-deep);
+        .care-toggle-label {
+            color: var(--forest);
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .care-badge {
+            padding: 3px 8px;
+            color: var(--forest);
+            font-size: 0.66rem;
+            font-weight: 700;
+            background: var(--sage-soft);
+            border-radius: 99px;
+        }
+
+        .care-chevron {
+            color: var(--forest);
+            font-size: 0.95rem;
+            line-height: 1;
+            transition: transform 0.22s ease;
+        }
+
+        .care-module.is-expanded .care-chevron {
+            transform: rotate(180deg);
+        }
+
+        .care-body {
+            padding: 14px 16px;
+            background: #fcfaf5;
+            border: 1px solid rgba(32, 64, 47, 0.09);
+            border-radius: 13px;
+        }
+
+        .care-status {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.76rem;
+            line-height: 1.6;
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .care-item {
+            padding: 10px 11px;
+            background: #fffdf8;
+            border: 1px solid rgba(32, 64, 47, 0.09);
+            border-radius: 10px;
+        }
+
+        .care-item:nth-child(5) {
+            grid-column: 1 / -1;
+        }
+
+        .care-item strong {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--forest);
+            font-size: 0.72rem;
+        }
+
+        .care-item p {
+            margin: 0;
+            color: var(--ink);
+            font-size: 0.73rem;
+            line-height: 1.55;
+        }
+
+        .result-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .result-action-button {
+            display: flex;
+            min-height: 64px;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 12px;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            background: #f8f5ed;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .result-action-button:hover {
+            border-color: rgba(31, 91, 67, 0.32);
             transform: translateY(-1px);
         }
 
-        .export-card-btn:disabled {
+        .result-action-button.is-add {
+            background: var(--sage-soft);
+            border-color: rgba(31, 91, 67, 0.22);
+        }
+
+        .result-action-button:disabled {
             cursor: wait;
             opacity: 0.62;
         }
 
-        .export-card-btn svg {
-            width: 15px;
-            height: 15px;
+        .result-action-icon {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 auto;
+            place-items: center;
+            color: var(--forest);
+            background: rgba(255, 253, 248, 0.78);
+            border-radius: 10px;
+        }
+
+        .result-action-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .result-action-copy {
+            min-width: 0;
+        }
+
+        .result-action-copy strong,
+        .result-action-copy span {
+            display: block;
+        }
+
+        .result-action-copy strong {
+            color: var(--ink);
+            font-size: 0.78rem;
+        }
+
+        .result-action-copy span {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.66rem;
         }
 
         .batch-panel {
             margin-top: 20px;
             padding: 22px;
-            animation: rise 0.45s ease both;
+            opacity: 1;
+            transform: none;
+            animation: none;
         }
 
         .batch-progress-row {
@@ -979,133 +1094,6 @@
         .batch-error {
             color: #913f33;
             font-size: 0.72rem;
-        }
-
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            margin-top: 20px;
-            padding: 16px 8px;
-            background: rgba(255, 253, 248, 0.82);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--line);
-            border-radius: 17px;
-            animation: rise 0.55s 0.1s ease both;
-        }
-
-        .stat {
-            padding: 0 18px;
-            text-align: center;
-            border-right: 1px solid var(--line);
-        }
-
-        .stat:last-child {
-            border-right: 0;
-        }
-
-        .stat strong {
-            display: block;
-            color: var(--forest);
-            font-family: Georgia, "Noto Serif SC", serif;
-            font-size: 1.22rem;
-        }
-
-        .stat span {
-            display: block;
-            margin-top: 2px;
-            color: var(--muted);
-            font-size: 0.73rem;
-        }
-
-        .model-card {
-            margin-top: 18px;
-            padding: 17px 20px;
-            background: rgba(255, 253, 248, 0.78);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            animation: rise 0.55s 0.14s ease both;
-        }
-
-        .model-summary {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px 24px;
-        }
-
-        .model-summary h2 {
-            margin: 0;
-            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
-                serif;
-            font-size: 1.05rem;
-        }
-
-        .model-summary p {
-            margin: 3px 0 0;
-            color: var(--muted);
-            font-size: 0.78rem;
-        }
-
-        .model-details {
-            margin-top: 13px;
-            padding-top: 12px;
-            border-top: 1px solid var(--line);
-        }
-
-        .model-details summary {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            color: var(--forest);
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            list-style: none;
-        }
-
-        .model-details summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .model-details summary::before {
-            content: "+";
-            font-family: Georgia, serif;
-            font-size: 1rem;
-            line-height: 1;
-        }
-
-        .model-details[open] summary::before {
-            content: "−";
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        .experiment-table {
-            width: 100%;
-            margin-top: 10px;
-            border-collapse: collapse;
-            font-size: 0.76rem;
-        }
-
-        .experiment-table th,
-        .experiment-table td {
-            padding: 7px 8px;
-            text-align: left;
-            border-bottom: 1px solid rgba(32, 64, 47, 0.08);
-        }
-
-        .experiment-table th {
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .experiment-table td:nth-child(3),
-        .experiment-table th:nth-child(3) {
-            text-align: right;
         }
 
         body.atlas-open {
@@ -1434,12 +1422,983 @@
             text-align: center;
         }
 
+        .plant-dialog {
+            width: min(1080px, 100%);
+            height: min(820px, calc(100vh - 40px));
+        }
+
+        .plant-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 14px 24px 0;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--line);
+            scrollbar-width: none;
+        }
+
+        .plant-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .plant-tab {
+            display: inline-flex;
+            min-height: 38px;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 7px;
+            padding: 0 14px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            transition:
+                color 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .plant-tab:hover,
+        .plant-tab.is-active {
+            color: var(--forest);
+            border-color: var(--forest);
+        }
+
+        .plant-tab-count {
+            display: inline-grid;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            place-items: center;
+            color: var(--forest);
+            font-size: 0.64rem;
+            background: var(--sage-soft);
+            border-radius: 99px;
+        }
+
+        .plant-status-filter {
+            display: flex;
+            gap: 7px;
+            padding: 12px 24px 0;
+        }
+
+        .plant-status-chip {
+            display: inline-flex;
+            min-height: 30px;
+            align-items: center;
+            gap: 6px;
+            padding: 0 10px;
+            color: var(--muted);
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: #f8f5ed;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+        }
+
+        .plant-status-chip span {
+            color: inherit;
+            font-family: Georgia, serif;
+        }
+
+        .plant-status-chip.is-active {
+            color: var(--forest);
+            background: var(--sage-soft);
+            border-color: rgba(31, 91, 67, 0.28);
+        }
+
+        .plant-content {
+            min-height: 0;
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 24px 24px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(31, 91, 67, 0.3) transparent;
+        }
+
+        .plant-toolbar-note {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 0.76rem;
+        }
+
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .plant-card {
+            display: grid;
+            grid-template-columns: 104px minmax(0, 1fr);
+            gap: 14px;
+            padding: 12px;
+            background: rgba(255, 253, 248, 0.9);
+            border: 1px solid rgba(32, 64, 47, 0.1);
+            border-radius: 16px;
+            box-shadow: var(--shadow-small);
+        }
+
+        .plant-card-image,
+        .plant-detail-image {
+            display: grid;
+            overflow: hidden;
+            place-items: center;
+            color: var(--forest);
+            font-family: "Noto Serif SC", "Songti SC", serif;
+            font-size: 1.8rem;
+            background: linear-gradient(145deg, #e3eee0, #cbdccf);
+            border-radius: 12px;
+        }
+
+        .plant-card-image {
+            width: 104px;
+            height: 112px;
+        }
+
+        .plant-card-image img,
+        .plant-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .plant-card-body {
+            min-width: 0;
+        }
+
+        .plant-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .plant-card-name {
+            min-width: 0;
+        }
+
+        .plant-card-name strong,
+        .plant-card-name small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .plant-card-name strong {
+            color: var(--ink);
+            font-size: 0.9rem;
+        }
+
+        .plant-card-name small {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.68rem;
+        }
+
+        .plant-state-badge {
+            flex: 0 0 auto;
+            padding: 3px 7px;
+            font-size: 0.64rem;
+            font-weight: 800;
+            border-radius: 99px;
+        }
+
+        .plant-state-badge.is-overdue {
+            color: #9d392b;
+            background: #f6dfda;
+        }
+
+        .plant-state-badge.is-due {
+            color: #9a6421;
+            background: #f7ead2;
+        }
+
+        .plant-state-badge.is-healthy {
+            color: var(--forest);
+            background: var(--sage-soft);
+        }
+
+        .plant-state-badge.is-archived {
+            color: #647169;
+            background: #e6ebe7;
+        }
+
+        .plant-card-location {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .plant-card-reminder {
+            margin-top: 5px;
+            color: var(--ink);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .plant-card-reminder.is-overdue {
+            color: #a24435;
+        }
+
+        .plant-card-reminder.is-due {
+            color: #94611f;
+        }
+
+        .plant-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .mini-btn {
+            min-height: 29px;
+            padding: 0 10px;
+            color: var(--forest);
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: #f8f5ed;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            transition:
+                transform 0.18s ease,
+                background 0.18s ease;
+        }
+
+        .mini-btn:hover:not(:disabled) {
+            background: var(--sage-soft);
+            transform: translateY(-1px);
+        }
+
+        .mini-btn.is-primary {
+            color: #fffdf8;
+            background: var(--forest);
+            border-color: var(--forest);
+        }
+
+        .mini-btn.is-primary:hover:not(:disabled) {
+            background: var(--forest-deep);
+        }
+
+        .mini-btn:disabled {
+            cursor: wait;
+            opacity: 0.58;
+        }
+
+        .plant-empty {
+            padding: 50px 20px;
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.8;
+            text-align: center;
+            background: rgba(255, 253, 248, 0.72);
+            border: 1px dashed rgba(31, 91, 67, 0.22);
+            border-radius: 16px;
+        }
+
+        .reminder-summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .reminder-summary-item {
+            padding: 12px 14px;
+            background: #fffdf8;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+        }
+
+        .reminder-summary-item strong {
+            display: block;
+            color: var(--ink);
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+        }
+
+        .reminder-summary-item span {
+            color: var(--muted);
+            font-size: 0.72rem;
+        }
+
+        .reminder-section + .reminder-section {
+            margin-top: 20px;
+        }
+
+        .reminder-section h3 {
+            margin: 0 0 10px;
+            color: var(--ink);
+            font-size: 0.88rem;
+        }
+
+        .plant-detail-back {
+            margin-bottom: 14px;
+            color: var(--forest);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            border: 0;
+        }
+
+        .plant-detail-head {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 20px;
+            padding: 18px;
+            background: #fffdf8;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+        }
+
+        .plant-detail-image {
+            width: 190px;
+            height: 210px;
+        }
+
+        .plant-detail-summary h3 {
+            margin: 0;
+            font-family: "Noto Serif SC", "Songti SC", serif;
+            font-size: 1.6rem;
+        }
+
+        .plant-detail-summary p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .plant-detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .plant-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            margin-top: 14px;
+        }
+
+        .plant-info-item {
+            padding: 11px 12px;
+            background: #f8f5ed;
+            border-radius: 11px;
+        }
+
+        .plant-info-item span,
+        .plant-info-item strong {
+            display: block;
+        }
+
+        .plant-info-item span {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 0.67rem;
+        }
+
+        .plant-info-item strong {
+            color: var(--ink);
+            font-size: 0.76rem;
+            line-height: 1.5;
+        }
+
+        .plant-history {
+            margin-top: 16px;
+            padding: 16px 18px;
+            background: #fffdf8;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+        }
+
+        .plant-history h4 {
+            margin: 0 0 10px;
+            color: var(--ink);
+            font-size: 0.86rem;
+        }
+
+        .plant-detail-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .plant-detail-tab {
+            min-height: 32px;
+            padding: 0 12px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: #f8f5ed;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+        }
+
+        .plant-detail-tab.is-active {
+            color: var(--forest);
+            background: var(--sage-soft);
+            border-color: rgba(31, 91, 67, 0.28);
+        }
+
+        .plant-history-list {
+            display: grid;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .plant-history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 11px;
+            color: var(--muted);
+            font-size: 0.74rem;
+            background: #f8f5ed;
+            border-radius: 9px;
+        }
+
+        .plant-history-item strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .plant-history-item.is-growth {
+            display: grid;
+            align-items: stretch;
+            gap: 9px;
+        }
+
+        .plant-history-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .plant-history-badge {
+            padding: 3px 7px;
+            color: var(--forest);
+            font-size: 0.64rem;
+            font-weight: 800;
+            background: var(--sage-soft);
+            border-radius: 99px;
+        }
+
+        .plant-history-badge.is-growth {
+            color: #8e5d1f;
+            background: #f7ead2;
+        }
+
+        .plant-history-note {
+            color: var(--ink);
+            font-size: 0.76rem;
+            line-height: 1.65;
+        }
+
+        .plant-growth-photo {
+            display: block;
+            width: min(100%, 260px);
+            max-height: 190px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(31, 65, 48, 0.12);
+        }
+
+        .plant-form-dialog {
+            position: relative;
+            width: min(660px, 100%);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            background: rgba(247, 245, 238, 0.99);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 24px;
+            box-shadow: 0 28px 80px rgba(8, 31, 55, 0.34);
+            animation: rise 0.28s ease both;
+        }
+
+        .plant-form-body {
+            padding: 18px 24px 24px;
+        }
+
+        .plant-form-image {
+            display: grid;
+            height: 150px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            place-items: center;
+            color: var(--muted);
+            font-size: 0.76rem;
+            background: #e8efe7;
+            border-radius: 14px;
+        }
+
+        .plant-form-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .plant-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .plant-form-field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .plant-form-field.is-full {
+            grid-column: 1 / -1;
+        }
+
+        .plant-form-field span {
+            color: var(--ink);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .plant-form-field input,
+        .plant-form-field select,
+        .plant-form-field textarea {
+            width: 100%;
+            min-height: 42px;
+            padding: 0 12px;
+            color: var(--ink);
+            background: #fffdf8;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .plant-form-field textarea {
+            min-height: 92px;
+            padding-top: 10px;
+            resize: vertical;
+        }
+
+        .plant-form-field input:focus,
+        .plant-form-field select:focus,
+        .plant-form-field textarea:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(31, 91, 67, 0.1);
+        }
+
+        .plant-form-error {
+            margin-top: 12px;
+            padding: 10px 12px;
+            color: #9d392b;
+            font-size: 0.76rem;
+            background: #f6dfda;
+            border-radius: 10px;
+        }
+
+        .plant-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .plant-toast {
+            position: fixed;
+            z-index: 130;
+            right: 22px;
+            bottom: 22px;
+            max-width: min(360px, calc(100vw - 44px));
+            padding: 11px 15px;
+            color: #fffdf8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--forest);
+            border-radius: 11px;
+            box-shadow: 0 14px 36px rgba(11, 39, 32, 0.3);
+            animation: rise 0.22s ease both;
+        }
+
+        .plant-toast.is-error {
+            background: #a94a3a;
+        }
+
+        .app-view[hidden] {
+            display: none !important;
+        }
+
+        .home-view {
+            animation: rise 0.35s ease both;
+        }
+
+        .home-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+            gap: 24px;
+            padding: 30px;
+            overflow: hidden;
+            color: #fffdf8;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(4, 27, 57, 0.72),
+                    rgba(8, 49, 86, 0.32)
+                );
+            border-color: rgba(221, 240, 249, 0.18);
+            box-shadow: 0 18px 40px rgba(5, 31, 54, 0.16);
+        }
+
+        .home-overline {
+            color: #f2b29d;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .home-hero-copy h1 {
+            max-width: 620px;
+            margin: 7px 0 10px;
+            color: #fffdf8;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+            line-height: 1.24;
+        }
+
+        .home-hero-copy p {
+            max-width: 640px;
+            margin: 0;
+            color: rgba(245, 251, 255, 0.86);
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+
+        .home-capability-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .home-capability-chips span {
+            padding: 5px 9px;
+            color: #ecf8ff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(224, 243, 252, 0.22);
+            border-radius: 99px;
+        }
+
+        .home-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .home-hero-actions .btn {
+            min-width: 126px;
+        }
+
+        .home-hero .btn-primary {
+            color: #174461;
+            background: #f8f4eb;
+            box-shadow: 0 8px 20px rgba(3, 26, 45, 0.2);
+        }
+
+        .home-hero .btn-primary:hover {
+            background: #fffdf8;
+        }
+
+        .home-hero .btn-secondary {
+            color: #fffdf8;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 253, 248, 0.5);
+        }
+
+        .home-hero .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .home-flow-title {
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .home-care-card {
+            display: grid;
+            align-content: start;
+            gap: 14px;
+            padding: 18px;
+            background: rgba(5, 35, 62, 0.28);
+            border: 1px solid rgba(224, 243, 252, 0.16);
+            border-radius: 18px;
+        }
+
+        .home-care-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .home-care-head strong {
+            display: block;
+            margin-top: 2px;
+            color: #fffdf8;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1.05rem;
+        }
+
+        .home-care-head button {
+            padding: 0;
+            color: #d8f0ff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            border: 0;
+        }
+
+        .home-care-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .home-care-stats div {
+            padding: 9px 6px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .home-care-stats strong,
+        .home-care-stats span {
+            display: block;
+        }
+
+        .home-care-stats strong {
+            color: #fffdf8;
+            font-family: Georgia, serif;
+            font-size: 1rem;
+        }
+
+        .home-care-stats span {
+            margin-top: 2px;
+            color: rgba(236, 247, 255, 0.72);
+            font-size: 0.62rem;
+        }
+
+        .home-care-card .home-reminder-list {
+            margin-top: 0;
+        }
+
+        .home-care-card .home-flow-title {
+            color: rgba(229, 245, 255, 0.7);
+        }
+
+        .home-care-card .home-reminder-item {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(224, 243, 252, 0.14);
+        }
+
+        .home-care-card .home-reminder-item strong {
+            color: #fffdf8;
+        }
+
+        .home-care-card .home-reminder-item div span {
+            color: rgba(236, 247, 255, 0.72);
+        }
+
+        .home-care-card .atlas-empty {
+            padding: 16px 8px;
+            color: rgba(236, 247, 255, 0.74);
+            font-size: 0.74rem;
+        }
+
+        .home-section {
+            margin-top: 28px;
+        }
+
+        .home-section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .home-section-head h2 {
+            margin: 0;
+            color: #fffdf8;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia,
+                serif;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 14px rgba(7, 35, 55, 0.32);
+        }
+
+        .home-section-head p {
+            margin: 3px 0 0;
+            color: rgba(255, 253, 248, 0.78);
+            font-size: 0.78rem;
+            text-shadow: 0 2px 10px rgba(7, 35, 55, 0.28);
+        }
+
+        .home-section-head a {
+            color: var(--forest);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .home-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .home-quick-card {
+            display: grid;
+            min-height: 112px;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+            padding: 15px 16px;
+            color: #fffdf8;
+            text-align: left;
+            cursor: pointer;
+            background: rgba(7, 40, 70, 0.64);
+            border: 1px solid rgba(224, 243, 252, 0.22);
+            border-radius: 17px;
+            box-shadow: 0 12px 28px rgba(4, 28, 51, 0.18);
+            transition:
+                transform 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+        }
+
+        .home-quick-card:hover {
+            background: rgba(8, 44, 76, 0.76);
+            border-color: rgba(224, 243, 252, 0.4);
+            box-shadow: 0 16px 34px rgba(4, 28, 51, 0.26);
+            transform: translateY(-2px);
+        }
+
+        .home-quick-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            color: #eef9ff;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 11px;
+        }
+
+        .home-quick-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .home-quick-copy {
+            min-width: 0;
+        }
+
+        .home-quick-card strong {
+            display: block;
+            color: #fffdf8;
+            font-size: 0.9rem;
+        }
+
+        .home-quick-card p {
+            margin: 4px 0 0;
+            color: rgba(236, 247, 255, 0.72);
+            font-size: 0.7rem;
+            line-height: 1.55;
+        }
+
+        .home-quick-card.is-primary-entry {
+            background: rgba(18, 72, 106, 0.8);
+            border-color: rgba(224, 243, 252, 0.34);
+        }
+
+        .home-reminder-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .home-reminder-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            background: #f8f5ed;
+            border-radius: 11px;
+        }
+
+        .home-reminder-item strong,
+        .home-reminder-item span {
+            display: block;
+        }
+
+        .home-reminder-item strong {
+            color: var(--ink);
+            font-size: 0.78rem;
+        }
+
+        .home-reminder-item span {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.69rem;
+        }
+
+        .home-reminder-state {
+            flex: 0 0 auto;
+            padding: 4px 8px;
+            color: #9d392b;
+            font-size: 0.66rem;
+            font-weight: 800;
+            background: #f6dfda;
+            border-radius: 99px;
+        }
+
+        .home-reminder-state.is-due {
+            color: #94611f;
+            background: #f7ead2;
+        }
+
         .footer {
-            margin-top: 30px;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 7px 14px;
             color: rgba(255, 253, 248, 0.88);
             font-size: 0.74rem;
             letter-spacing: 0.04em;
             text-align: center;
+            background: rgba(8, 34, 55, 0.28);
+            border-radius: 99px;
             text-shadow: 0 2px 10px rgba(10, 35, 65, 0.4);
         }
 
@@ -1468,6 +2427,22 @@
             .batch-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+
+            .plant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .home-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .home-quick-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 580px) {
@@ -1488,7 +2463,9 @@
 
             .top-actions {
                 width: 100%;
+                flex-wrap: wrap;
                 justify-content: space-between;
+                gap: 8px;
             }
 
             .atlas-modal {
@@ -1547,13 +2524,8 @@
                 border-radius: 18px;
             }
 
-            .result-export {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .export-card-btn {
-                justify-content: center;
+            .result-actions-grid {
+                grid-template-columns: 1fr;
             }
 
             .dropzone,
@@ -1574,13 +2546,72 @@
                 width: 100%;
             }
 
-            .stats-strip {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px 0;
+            .care-grid {
+                grid-template-columns: 1fr;
             }
 
-            .stat:nth-child(2) {
-                border-right: 0;
+            .care-item:nth-child(5) {
+                grid-column: auto;
+            }
+
+            .plant-dialog {
+                width: 100%;
+                height: calc(100vh - 16px);
+                min-height: 0;
+                border-radius: 18px;
+            }
+
+            .plant-tabs {
+                padding: 10px 14px 0;
+            }
+
+            .plant-status-filter {
+                padding: 10px 14px 0;
+            }
+
+            .plant-content {
+                padding: 14px;
+            }
+
+            .plant-card {
+                grid-template-columns: 84px minmax(0, 1fr);
+            }
+
+            .plant-card-image {
+                width: 84px;
+                height: 104px;
+            }
+
+            .plant-detail-head {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-detail-image {
+                width: 100%;
+                height: 190px;
+            }
+
+            .plant-info-grid,
+            .plant-form-grid,
+            .reminder-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-form-body {
+                padding: 16px;
+            }
+
+            .home-hero {
+                padding: 22px 18px;
+            }
+
+            .home-quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-section-head {
+                align-items: flex-start;
+                flex-direction: column;
             }
 
             .batch-grid {
@@ -1608,7 +2639,8 @@
 <body>
     <div class="page-shell">
         <header class="topbar">
-            <a class="brand" href="#" aria-label="花卉识别首页">
+            <a class="brand" id="brandHome" href="#home"
+                aria-label="返回首页">
                 <span class="brand-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.7"
@@ -1623,6 +2655,58 @@
                 </span>
             </a>
             <div class="top-actions">
+                <button class="atlas-trigger is-active" id="homeBtn"
+                    type="button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m3 11 9-8 9 8"></path>
+                        <path d="M5 10v10h14V10"></path>
+                        <path d="M9 20v-6h6v6"></path>
+                    </svg>
+                    首页
+                </button>
+                <button class="atlas-trigger" id="navRecognizeBtn"
+                    type="button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
+                        <path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+                        <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path>
+                        <path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+                        <circle cx="12" cy="12" r="3.2"></circle>
+                    </svg>
+                    智能识别
+                </button>
+                <button class="atlas-trigger" id="plantsBtn" type="button"
+                    aria-haspopup="dialog" aria-controls="plantModal">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M12 21v-8"></path>
+                        <path d="M12 13c0-4 2.6-6.6 7-7-0.3 4.3-2.9 7-7 7Z"></path>
+                        <path d="M12 16c-3.2 0-5.3-1.8-5.7-5.5 3.5 0 5.4 1.8 5.7 5.5Z"></path>
+                    </svg>
+                    我的植物
+                </button>
+                <button class="atlas-trigger" id="remindersBtn" type="button"
+                    aria-haspopup="dialog" aria-controls="plantModal">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
+                    养护提醒
+                    <span class="reminder-count" id="reminderCount" hidden>
+                        0
+                    </span>
+                </button>
                 <button class="atlas-trigger" id="atlasBtn" type="button"
                     aria-haspopup="dialog" aria-controls="atlasModal">
                     <svg viewBox="0 0 24 24" fill="none"
@@ -1634,14 +2718,150 @@
                     </svg>
                     花卉图鉴
                 </button>
-                <div class="top-meta">
-                    <span class="status-dot"></span>
-                    本地离线推理
-                </div>
             </div>
         </header>
 
         <main>
+            <section class="app-view home-view" id="homeView">
+                <section class="panel home-hero">
+                    <div class="home-hero-copy">
+                        <span class="home-overline">花卉识别与养护</span>
+                        <h1>花卉识别与养护管理</h1>
+                        <p>
+                            上传图片查看花卉类别、置信度和养护建议，也可以把识别结果
+                            加入植物档案，记录养护过程并设置浇水提醒。
+                        </p>
+                        <div class="home-capability-chips">
+                            <span>102 类花卉</span>
+                            <span>双模型识别</span>
+                            <span>AI 养护建议</span>
+                            <span>本地植物档案</span>
+                        </div>
+                        <div class="home-hero-actions">
+                            <button class="btn btn-primary" id="homeStartBtn"
+                                type="button">开始识别</button>
+                            <button class="btn btn-secondary" id="homePlantsBtn"
+                                type="button">查看我的植物</button>
+                        </div>
+                    </div>
+                    <aside class="home-care-card" aria-label="今日养护概览">
+                        <div class="home-care-head">
+                            <div>
+                                <span class="home-flow-title">养护概览</span>
+                                <strong>今日养护</strong>
+                            </div>
+                            <button type="button" data-home-action="reminders">
+                                查看提醒
+                            </button>
+                        </div>
+                        <div class="home-care-stats">
+                            <div>
+                                <strong id="homeDueSoonCount">0</strong>
+                                <span>待养护</span>
+                            </div>
+                            <div>
+                                <strong id="homeOverdueCount">0</strong>
+                                <span>已超时</span>
+                            </div>
+                            <div>
+                                <strong id="homeAliveCount">0</strong>
+                                <span>存活中</span>
+                            </div>
+                            <div>
+                                <strong id="homeArchivedCount">0</strong>
+                                <span>已归档</span>
+                            </div>
+                        </div>
+                        <div class="home-reminder-list" id="homeReminderPreview">
+                            <p class="atlas-empty">
+                                正在读取本地植物档案…
+                            </p>
+                        </div>
+                    </aside>
+                </section>
+
+                <section class="home-section" aria-labelledby="quickStartTitle">
+                    <div class="home-section-head">
+                        <div>
+                            <h2 id="quickStartTitle">常用功能</h2>
+                            <p>识别、植物档案、养护提醒和花卉图鉴。</p>
+                        </div>
+                    </div>
+                    <div class="home-quick-grid">
+                        <button class="home-quick-card is-primary-entry" type="button"
+                            data-home-action="recognize">
+                            <span class="home-quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
+                                    <path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+                                    <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path>
+                                    <path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+                                    <circle cx="12" cy="12" r="3.2"></circle>
+                                </svg>
+                            </span>
+                            <span class="home-quick-copy">
+                                <strong>智能识别</strong>
+                                <p>上传图片查看识别结果。</p>
+                            </span>
+                        </button>
+                        <button class="home-quick-card" type="button"
+                            data-home-action="plants">
+                            <span class="home-quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M12 21v-8"></path>
+                                    <path d="M12 13c0-4 2.6-6.6 7-7-.3 4.3-2.9 7-7 7Z"></path>
+                                    <path d="M12 16c-3.2 0-5.3-1.8-5.7-5.5 3.5 0 5.4 1.8 5.7 5.5Z"></path>
+                                </svg>
+                            </span>
+                            <span class="home-quick-copy">
+                                <strong>我的植物</strong>
+                                <p>管理档案、养护记录与成长相册。</p>
+                            </span>
+                        </button>
+                        <button class="home-quick-card" type="button"
+                            data-home-action="reminders">
+                            <span class="home-quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                                    <path d="M10 21h4"></path>
+                                </svg>
+                            </span>
+                            <span class="home-quick-copy">
+                                <strong>养护提醒</strong>
+                                <p>处理到期和超时的植物。</p>
+                            </span>
+                        </button>
+                        <button class="home-quick-card" type="button"
+                            data-home-action="atlas">
+                            <span class="home-quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"></path>
+                                    <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"></path>
+                                </svg>
+                            </span>
+                            <span class="home-quick-copy">
+                                <strong>花卉图鉴</strong>
+                                <p>浏览 102 类花卉资料。</p>
+                            </span>
+                        </button>
+                    </div>
+                </section>
+
+            </section>
+
+            <section class="app-view" id="recognitionView" hidden>
             <section class="hero">
                 <span class="eyebrow">Botanical Image Classification</span>
                 <h1>花卉识别</h1>
@@ -1753,7 +2973,7 @@
                             <span class="step">02</span>
                             <h2>识别结果</h2>
                         </div>
-                        <span class="panel-hint">exp2 + exp4 集成模型</span>
+                        <span class="panel-hint">双模型集成识别</span>
                     </div>
 
                     <div class="result-empty" id="resultPlaceholder">
@@ -1807,34 +3027,77 @@
                         </div>
                         <div class="top3-list" id="top3List"></div>
 
-                        <div class="result-export">
-                            <div class="result-export-text">
-                                <strong>保存识别卡片</strong>
-                                <span>导出为 PNG 图片，包含图片、类别和 Top3 结果</span>
-                            </div>
-                            <button class="export-card-btn"
+                        <div class="result-actions-grid">
+                            <button class="result-action-button is-add"
+                                id="addPlantBtn" type="button">
+                                <span class="result-action-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.9"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 5v14"></path>
+                                        <path d="M5 12h14"></path>
+                                    </svg>
+                                </span>
+                                <span class="result-action-copy">
+                                    <strong>添加到我的植物</strong>
+                                    <span>保存图片并设置浇水周期</span>
+                                </span>
+                            </button>
+
+                            <button class="result-action-button is-export"
                                 id="exportCardBtn" type="button">
-                                <svg viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true">
-                                    <path d="M12 3v12"></path>
-                                    <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
-                                    <path d="M5 21h14"></path>
-                                </svg>
-                                <span id="exportCardLabel">保存结果卡片</span>
+                                <span class="result-action-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 3v12"></path>
+                                        <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
+                                        <path d="M5 21h14"></path>
+                                    </svg>
+                                </span>
+                                <span class="result-action-copy">
+                                    <strong id="exportCardLabel">保存结果卡片</strong>
+                                    <span>导出 PNG，包含图片和 Top3</span>
+                                </span>
                             </button>
                         </div>
+
                     </div>
                 </article>
+            </section>
+
+            <section class="panel care-module" id="carePanel" hidden>
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <span class="step">03</span>
+                        <h2>养护建议</h2>
+                    </div>
+                    <button class="care-toggle" id="careToggleBtn"
+                        type="button" aria-expanded="false"
+                        aria-controls="careBody">
+                        <span class="care-toggle-label"
+                            id="careToggleLabel">查看建议</span>
+                        <span class="care-badge" id="careBadge">
+                            按需生成
+                        </span>
+                        <span class="care-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                </div>
+                <div class="care-body" id="careBody" hidden>
+                    <p class="care-status" id="careStatus">
+                        点击后按当前识别结果生成养护建议。
+                    </p>
+                    <div class="care-grid" id="careGrid" hidden></div>
+                </div>
             </section>
 
             <section class="panel batch-panel" id="batchPanel" hidden
                 aria-live="polite">
                 <div class="panel-heading">
                     <div class="panel-title">
-                        <span class="step">03</span>
+                        <span class="step">批量</span>
                         <h2>批量识别结果</h2>
                     </div>
                     <button class="tool-btn" id="clearBatchBtn" type="button">
@@ -1852,86 +3115,11 @@
                 <div class="batch-grid" id="batchList"></div>
             </section>
 
-            <section class="stats-strip" aria-label="模型概要">
-                <div class="stat">
-                    <strong>102</strong>
-                    <span>花卉类别</span>
-                </div>
-                <div class="stat">
-                    <strong>97.23%</strong>
-                    <span>集成测试准确率</span>
-                </div>
-                <div class="stat">
-                    <strong>96.97%</strong>
-                    <span>Macro-F1</span>
-                </div>
-                <div class="stat">
-                    <strong>本地</strong>
-                    <span>离线推理</span>
-                </div>
-            </section>
-
-            <section class="model-card" aria-labelledby="modelTitle">
-                <div class="model-summary">
-                    <div>
-                        <span class="eyebrow">Final Deployment</span>
-                        <h2 id="modelTitle">exp2 + exp4 概率集成</h2>
-                        <p>两模型分别 softmax，按类别概率平均后取 Top3。</p>
-                    </div>
-                </div>
-
-                <details class="model-details">
-                    <summary>查看 exp0 – exp4 对照实验</summary>
-                    <div class="table-wrap">
-                        <table class="experiment-table">
-                            <thead>
-                                <tr>
-                                    <th>实验</th>
-                                    <th>策略</th>
-                                    <th>验证准确率</th>
-                                    <th>说明</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>exp0</td>
-                                    <td>Full</td>
-                                    <td>58.88%</td>
-                                    <td>随机初始化 · seed 42</td>
-                                </tr>
-                                <tr>
-                                    <td>exp1</td>
-                                    <td>Freeze</td>
-                                    <td>87.30%</td>
-                                    <td>冻结主干 · seed 42</td>
-                                </tr>
-                                <tr>
-                                    <td>exp2</td>
-                                    <td>Layer4</td>
-                                    <td>96.50%</td>
-                                    <td>集成成员 · seed 42</td>
-                                </tr>
-                                <tr>
-                                    <td>exp3</td>
-                                    <td>Freeze</td>
-                                    <td>88.27%</td>
-                                    <td>重复实验 · seed 2025</td>
-                                </tr>
-                                <tr>
-                                    <td>exp4</td>
-                                    <td>Layer4</td>
-                                    <td>96.91%</td>
-                                    <td>验证最优 · seed 2025</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
             </section>
         </main>
 
         <footer class="footer">
-            Flowers102 · ResNet18 · exp2 + exp4 ensemble · local inference
+            花间识 · 花卉识别、养护建议与本地植物档案
         </footer>
     </div>
 
@@ -1977,12 +3165,265 @@
         </section>
     </div>
 
+    <div class="atlas-modal plant-modal" id="plantModal" hidden>
+        <div class="atlas-backdrop" data-plant-close></div>
+        <section class="atlas-dialog plant-dialog" role="dialog"
+            aria-modal="true" aria-labelledby="plantModalTitle">
+            <header class="atlas-header">
+                <div>
+                    <span class="atlas-kicker">Local Plant Archive</span>
+                    <h2 id="plantModalTitle">我的植物</h2>
+                    <p id="plantModalSubtitle">
+                        本地保存个人植物档案，记录浇水周期。
+                    </p>
+                </div>
+                <button class="atlas-close" id="plantModalCloseBtn"
+                    type="button" aria-label="关闭我的植物">×</button>
+            </header>
+
+            <nav class="plant-tabs" aria-label="植物档案分类">
+                <button class="plant-tab is-active" type="button"
+                    data-plant-tab="collection">
+                    植物档案
+                    <span class="plant-tab-count"
+                        id="collectionPlantCount">0</span>
+                </button>
+                <button class="plant-tab" type="button"
+                    data-plant-tab="reminders">
+                    养护提醒
+                    <span class="plant-tab-count" id="reminderPlantCount">0</span>
+                </button>
+            </nav>
+
+            <div class="plant-status-filter" id="plantStatusFilter">
+                <button class="plant-status-chip is-active" type="button"
+                    data-plant-status="alive">
+                    存活中
+                    <span id="alivePlantCount">0</span>
+                </button>
+                <button class="plant-status-chip" type="button"
+                    data-plant-status="archived">
+                    已归档
+                    <span id="archivedPlantCount">0</span>
+                </button>
+            </div>
+
+            <div class="plant-content" id="plantContent" aria-live="polite">
+                <p class="plant-empty">正在读取本地植物档案…</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="atlas-modal" id="plantFormModal" hidden>
+        <div class="atlas-backdrop" data-plant-form-close></div>
+        <section class="plant-form-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="plantFormTitle">
+            <header class="atlas-header">
+                <div>
+                    <span class="atlas-kicker">Add Plant</span>
+                    <h2 id="plantFormTitle">添加到我的植物</h2>
+                    <p>花卉名称已自动填入，你可以继续修改。</p>
+                </div>
+                <button class="atlas-close" id="plantFormCloseBtn"
+                    type="button" aria-label="关闭添加植物">×</button>
+            </header>
+
+            <div class="plant-form-body">
+                <div class="plant-form-image" id="plantFormImageWrap">
+                    <span>使用本次识别图片</span>
+                </div>
+                <form id="plantForm" novalidate>
+                    <div class="plant-form-grid">
+                        <label class="plant-form-field is-full">
+                            <span>花卉名称 *</span>
+                            <input id="plantFormFlowerName" name="flower_name"
+                                type="text" maxlength="100" required>
+                        </label>
+                        <label class="plant-form-field">
+                            <span>自定义昵称</span>
+                            <input id="plantFormNickname" name="nickname"
+                                type="text" maxlength="50"
+                                placeholder="例如：阳台向日葵">
+                        </label>
+                        <label class="plant-form-field">
+                            <span>摆放位置</span>
+                            <input id="plantFormLocation" name="location"
+                                type="text" maxlength="100"
+                                placeholder="例如：南阳台 / 书桌">
+                        </label>
+                        <label class="plant-form-field">
+                            <span>栽培方式</span>
+                            <select id="plantFormCulture"
+                                name="culture_type">
+                                <option value="soil">土培</option>
+                                <option value="hydroponic">水培</option>
+                            </select>
+                        </label>
+                        <label class="plant-form-field">
+                            <span>建议养护时间</span>
+                            <input id="plantFormRemindTime"
+                                name="remind_time" type="time"
+                                value="08:00">
+                        </label>
+                        <label class="plant-form-field">
+                            <span>上次浇水时间 *</span>
+                            <input id="plantFormLastWater"
+                                name="last_watering_at" type="datetime-local"
+                                required>
+                        </label>
+                        <label class="plant-form-field">
+                            <span>浇水周期（天）*</span>
+                            <input id="plantFormCycle"
+                                name="watering_cycle_days" type="number"
+                                min="1" max="365" value="7" required>
+                        </label>
+                    </div>
+                    <div class="plant-form-error" id="plantFormError"
+                        role="alert" hidden></div>
+                    <div class="plant-form-actions">
+                        <button class="mini-btn" id="cancelPlantFormBtn"
+                            type="button">取消</button>
+                        <button class="mini-btn is-primary"
+                            id="submitPlantFormBtn" type="submit">
+                            保存到我的植物
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="atlas-modal" id="plantEventModal" hidden>
+        <div class="atlas-backdrop" data-plant-event-close></div>
+        <section class="plant-form-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="plantEventTitle">
+            <header class="atlas-header">
+                <div>
+                    <span class="atlas-kicker">Plant Care Log</span>
+                    <h2 id="plantEventTitle">记录养护</h2>
+                    <p id="plantEventSubtitle">
+                        记录一次养护操作或植物成长变化。
+                    </p>
+                </div>
+                <button class="atlas-close" id="plantEventCloseBtn"
+                    type="button" aria-label="关闭养护记录">×</button>
+            </header>
+
+            <div class="plant-form-body">
+                <form id="plantEventForm" novalidate>
+                    <div id="plantCareFields">
+                        <div class="plant-form-grid">
+                            <label class="plant-form-field">
+                                <span>养护类型 *</span>
+                                <select id="plantCareType">
+                                    <option value="watering">浇水</option>
+                                    <option value="fertilizing">施肥</option>
+                                    <option value="pruning">修剪</option>
+                                    <option value="pest_control">
+                                        杀虫打药
+                                    </option>
+                                    <option value="repotting">换盆</option>
+                                    <option value="other">其他养护</option>
+                                </select>
+                            </label>
+                            <label class="plant-form-field">
+                                <span>养护时间 *</span>
+                                <input id="plantCareTime"
+                                    type="datetime-local" required>
+                            </label>
+                            <label class="plant-form-field is-full">
+                                <span>备注</span>
+                                <textarea id="plantCareNote"
+                                    maxlength="200"
+                                    placeholder="例如：浇透水、修剪枯叶"></textarea>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="plantGrowthFields" hidden>
+                        <div class="plant-form-image" id="plantGrowthPreview">
+                            <span>上传一张成长照片（可选）</span>
+                        </div>
+                        <div class="plant-form-grid">
+                            <label class="plant-form-field is-full">
+                                <span>成长照片</span>
+                                <input id="plantGrowthImage" type="file"
+                                    accept="image/jpeg,image/png,image/webp,image/bmp,image/gif">
+                            </label>
+                            <label class="plant-form-field">
+                                <span>记录时间 *</span>
+                                <input id="plantGrowthTime"
+                                    type="datetime-local" required>
+                            </label>
+                            <label class="plant-form-field is-full">
+                                <span>成长记录</span>
+                                <textarea id="plantGrowthNote"
+                                    maxlength="300"
+                                    placeholder="记录叶片、花苞、开花等变化"></textarea>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="plantSettingsFields" hidden>
+                        <div class="plant-form-grid">
+                            <label class="plant-form-field">
+                                <span>自定义昵称</span>
+                                <input id="plantSettingNickname" type="text"
+                                    maxlength="50">
+                            </label>
+                            <label class="plant-form-field">
+                                <span>摆放位置</span>
+                                <input id="plantSettingLocation" type="text"
+                                    maxlength="100">
+                            </label>
+                            <label class="plant-form-field">
+                                <span>栽培方式</span>
+                                <select id="plantSettingCulture">
+                                    <option value="soil">土培</option>
+                                    <option value="hydroponic">水培</option>
+                                </select>
+                            </label>
+                            <label class="plant-form-field">
+                                <span>养护周期（天）*</span>
+                                <input id="plantSettingCycle" type="number"
+                                    min="1" max="365" required>
+                            </label>
+                            <label class="plant-form-field">
+                                <span>建议养护时间</span>
+                                <input id="plantSettingRemindTime"
+                                    type="time" required>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="plant-form-error" id="plantEventError"
+                        role="alert" hidden></div>
+                    <div class="plant-form-actions">
+                        <button class="mini-btn" id="cancelPlantEventBtn"
+                            type="button">取消</button>
+                        <button class="mini-btn is-primary"
+                            id="submitPlantEventBtn" type="submit">
+                            保存记录
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="plant-toast" id="plantToast" role="status" hidden></div>
+
     <script>
         "use strict";
 
-        const API_ORIGIN = "http://127.0.0.1:5000";
+        const API_ORIGIN =
+            window.location.protocol === "file:"
+                ? "http://127.0.0.1:5000"
+                : window.location.origin;
         const API_URL = `${API_ORIGIN}/predict`;
+        const CARE_URL = `${API_ORIGIN}/care`;
         const CLASSES_URL = `${API_ORIGIN}/classes`;
+        const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
         const ALLOWED_TYPES = new Set([
             "image/jpeg",
             "image/jpg",
@@ -2011,6 +3452,14 @@
         const profileStatus = document.getElementById("profileStatus");
         const profileHabits = document.getElementById("profileHabits");
         const top3List = document.getElementById("top3List");
+        const carePanel = document.getElementById("carePanel");
+        const careToggleBtn = document.getElementById("careToggleBtn");
+        const careToggleLabel = document.getElementById("careToggleLabel");
+        const careBody = document.getElementById("careBody");
+        const careBadge = document.getElementById("careBadge");
+        const careStatus = document.getElementById("careStatus");
+        const careGrid = document.getElementById("careGrid");
+        const addPlantBtn = document.getElementById("addPlantBtn");
         const exportCardBtn = document.getElementById("exportCardBtn");
         const exportCardLabel = document.getElementById("exportCardLabel");
         const batchBtn = document.getElementById("batchBtn");
@@ -2027,6 +3476,144 @@
         const atlasCount = document.getElementById("atlasCount");
         const atlasList = document.getElementById("atlasList");
         const atlasDetail = document.getElementById("atlasDetail");
+        const brandHome = document.getElementById("brandHome");
+        const homeBtn = document.getElementById("homeBtn");
+        const navRecognizeBtn = document.getElementById("navRecognizeBtn");
+        const homeView = document.getElementById("homeView");
+        const recognitionView = document.getElementById("recognitionView");
+        const homeStartBtn = document.getElementById("homeStartBtn");
+        const homePlantsBtn = document.getElementById("homePlantsBtn");
+        const homeActionButtons = Array.from(
+            document.querySelectorAll("[data-home-action]")
+        );
+        const homeReminderPreview = document.getElementById(
+            "homeReminderPreview"
+        );
+        const homeAliveCount = document.getElementById("homeAliveCount");
+        const homeArchivedCount = document.getElementById(
+            "homeArchivedCount"
+        );
+        const homeOverdueCount = document.getElementById(
+            "homeOverdueCount"
+        );
+        const homeDueSoonCount = document.getElementById(
+            "homeDueSoonCount"
+        );
+        const plantsBtn = document.getElementById("plantsBtn");
+        const remindersBtn = document.getElementById("remindersBtn");
+        const reminderCount = document.getElementById("reminderCount");
+        const plantModal = document.getElementById("plantModal");
+        const plantModalTitle = document.getElementById("plantModalTitle");
+        const plantModalSubtitle = document.getElementById(
+            "plantModalSubtitle"
+        );
+        const plantModalCloseBtn = document.getElementById(
+            "plantModalCloseBtn"
+        );
+        const plantContent = document.getElementById("plantContent");
+        const plantTabs = Array.from(
+            document.querySelectorAll("[data-plant-tab]")
+        );
+        const collectionPlantCount = document.getElementById(
+            "collectionPlantCount"
+        );
+        const plantStatusFilter = document.getElementById(
+            "plantStatusFilter"
+        );
+        const plantStatusButtons = Array.from(
+            document.querySelectorAll("[data-plant-status]")
+        );
+        const alivePlantCount = document.getElementById("alivePlantCount");
+        const archivedPlantCount = document.getElementById(
+            "archivedPlantCount"
+        );
+        const reminderPlantCount = document.getElementById(
+            "reminderPlantCount"
+        );
+        const plantFormModal = document.getElementById("plantFormModal");
+        const plantForm = document.getElementById("plantForm");
+        const plantFormCloseBtn = document.getElementById(
+            "plantFormCloseBtn"
+        );
+        const cancelPlantFormBtn = document.getElementById(
+            "cancelPlantFormBtn"
+        );
+        const submitPlantFormBtn = document.getElementById(
+            "submitPlantFormBtn"
+        );
+        const plantFormImageWrap = document.getElementById(
+            "plantFormImageWrap"
+        );
+        const plantFormFlowerName = document.getElementById(
+            "plantFormFlowerName"
+        );
+        const plantFormNickname = document.getElementById(
+            "plantFormNickname"
+        );
+        const plantFormLocation = document.getElementById(
+            "plantFormLocation"
+        );
+        const plantFormCulture = document.getElementById(
+            "plantFormCulture"
+        );
+        const plantFormRemindTime = document.getElementById(
+            "plantFormRemindTime"
+        );
+        const plantFormLastWater = document.getElementById(
+            "plantFormLastWater"
+        );
+        const plantFormCycle = document.getElementById("plantFormCycle");
+        const plantFormError = document.getElementById("plantFormError");
+        const plantEventModal = document.getElementById("plantEventModal");
+        const plantEventTitle = document.getElementById("plantEventTitle");
+        const plantEventSubtitle = document.getElementById(
+            "plantEventSubtitle"
+        );
+        const plantEventCloseBtn = document.getElementById(
+            "plantEventCloseBtn"
+        );
+        const plantEventForm = document.getElementById("plantEventForm");
+        const plantCareFields = document.getElementById("plantCareFields");
+        const plantGrowthFields = document.getElementById(
+            "plantGrowthFields"
+        );
+        const plantSettingsFields = document.getElementById(
+            "plantSettingsFields"
+        );
+        const plantCareType = document.getElementById("plantCareType");
+        const plantCareTime = document.getElementById("plantCareTime");
+        const plantCareNote = document.getElementById("plantCareNote");
+        const plantGrowthImage = document.getElementById(
+            "plantGrowthImage"
+        );
+        const plantGrowthTime = document.getElementById("plantGrowthTime");
+        const plantGrowthNote = document.getElementById("plantGrowthNote");
+        const plantGrowthPreview = document.getElementById(
+            "plantGrowthPreview"
+        );
+        const plantSettingNickname = document.getElementById(
+            "plantSettingNickname"
+        );
+        const plantSettingLocation = document.getElementById(
+            "plantSettingLocation"
+        );
+        const plantSettingCulture = document.getElementById(
+            "plantSettingCulture"
+        );
+        const plantSettingCycle = document.getElementById(
+            "plantSettingCycle"
+        );
+        const plantSettingRemindTime = document.getElementById(
+            "plantSettingRemindTime"
+        );
+        const plantEventError = document.getElementById("plantEventError");
+        const cancelPlantEventBtn = document.getElementById(
+            "cancelPlantEventBtn"
+        );
+        const submitPlantEventBtn = document.getElementById(
+            "submitPlantEventBtn"
+        );
+        const plantToast = document.getElementById("plantToast");
 
         let selectedFile = null;
         let previewUrl = null;
@@ -2041,6 +3628,28 @@
         let atlasReturnFocus = null;
         let lastResultSnapshot = null;
         let isExportingCard = false;
+        let careRequestId = 0;
+        let careAdviceLoaded = false;
+        let careExpanded = false;
+        let careCurrentRecognition = null;
+        let plantArchive = [];
+        let reminderData = {
+            overdue: [],
+            due_soon: [],
+            within_days: 3,
+        };
+        let plantActiveTab = "collection";
+        let plantCollectionFilter = "alive";
+        let plantDetailTab = "care";
+        let currentPlantDetailData = null;
+        let plantRequestId = 0;
+        let plantReturnFocus = null;
+        let plantFormReturnFocus = null;
+        let plantEventMode = "care";
+        let plantEventPlant = null;
+        let plantEventReturnFocus = null;
+        let plantToastTimer = null;
+        let currentPrimaryView = "home";
 
         function createTextElement(tagName, className, text) {
             const element = document.createElement(tagName);
@@ -2250,6 +3859,8 @@
         }
 
         function openAtlas() {
+            closePlantModal();
+            closePlantForm();
             atlasReturnFocus = document.activeElement;
             atlasModal.hidden = false;
             document.body.classList.add("atlas-open");
@@ -2272,6 +3883,1312 @@
             }
         }
 
+        function showPrimaryView(view) {
+            const target = view === "recognize" ? "recognize" : "home";
+            currentPrimaryView = target;
+            homeView.hidden = target !== "home";
+            recognitionView.hidden = target !== "recognize";
+            homeBtn.classList.toggle("is-active", target === "home");
+            navRecognizeBtn.classList.toggle(
+                "is-active",
+                target === "recognize"
+            );
+            if (target === "home") {
+                refreshHomeDashboard();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderHomeReminderPreview() {
+            homeReminderPreview.replaceChildren();
+            const overdue = reminderData.overdue || [];
+            const dueSoon = reminderData.due_soon || [];
+            const items = [
+                ...overdue.map((plant) => ({
+                    plant,
+                    label: getPlantDueInfo(plant).label,
+                    badge: "已超时",
+                    tone: "",
+                })),
+                ...dueSoon.map((plant) => ({
+                    plant,
+                    label: getPlantDueInfo(plant).label,
+                    badge: `即将${plant.care_action}`,
+                    tone: "is-due",
+                })),
+            ].slice(0, 3);
+
+            if (items.length === 0) {
+                homeReminderPreview.append(
+                    createTextElement(
+                        "p",
+                        "atlas-empty",
+                        "目前没有超时或即将需要浇水的植物。"
+                    )
+                );
+                return;
+            }
+
+            items.forEach(({ plant, label, badge, tone }) => {
+                const item = document.createElement("div");
+                item.className = "home-reminder-item";
+                item.setAttribute("role", "button");
+                item.tabIndex = 0;
+                item.style.cursor = "pointer";
+                item.addEventListener("click", () => {
+                    openPlantModal("reminders");
+                });
+                item.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openPlantModal("reminders");
+                    }
+                });
+                const copy = document.createElement("div");
+                copy.append(
+                    createTextElement(
+                        "strong",
+                        "",
+                        plant.nickname || plant.flower_name
+                    ),
+                    createTextElement(
+                        "span",
+                        "",
+                        `${label} · ${plant.location || "未填写位置"}`
+                    )
+                );
+                item.append(
+                    copy,
+                    createTextElement(
+                        "span",
+                        `home-reminder-state ${tone}`.trim(),
+                        badge
+                    )
+                );
+                homeReminderPreview.append(item);
+            });
+        }
+
+        async function refreshHomeDashboard() {
+            try {
+                const [plantsData, remindersResponse] = await Promise.all([
+                    requestPlantJson("/plants"),
+                    requestPlantJson("/reminders?within_days=3"),
+                ]);
+                plantArchive = Array.isArray(plantsData.plants)
+                    ? plantsData.plants
+                    : [];
+                reminderData = remindersResponse || {
+                    overdue: [],
+                    due_soon: [],
+                    within_days: 3,
+                };
+                updatePlantCounts();
+                renderHomeReminderPreview();
+            } catch (error) {
+                homeAliveCount.textContent = "—";
+                homeArchivedCount.textContent = "—";
+                homeOverdueCount.textContent = "—";
+                homeDueSoonCount.textContent = "—";
+                homeReminderPreview.replaceChildren(
+                    createTextElement(
+                        "p",
+                        "atlas-empty",
+                        "本地植物服务尚未连接。"
+                    )
+                );
+            }
+        }
+
+        function showPlantToast(message, isError = false) {
+            if (plantToastTimer) {
+                clearTimeout(plantToastTimer);
+            }
+            plantToast.textContent = message;
+            plantToast.classList.toggle("is-error", isError);
+            plantToast.hidden = false;
+            plantToastTimer = setTimeout(() => {
+                plantToast.hidden = true;
+            }, 2600);
+        }
+
+        function formatPlantDateTime(value) {
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) {
+                return "—";
+            }
+            return new Intl.DateTimeFormat("zh-CN", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+            }).format(date);
+        }
+
+        function toDateTimeLocalValue(date = new Date()) {
+            const local = new Date(
+                date.getTime() - date.getTimezoneOffset() * 60000
+            );
+            return local.toISOString().slice(0, 16);
+        }
+
+        async function requestPlantJson(path, options = {}) {
+            const response = await fetch(`${API_ORIGIN}${path}`, options);
+            let data = {};
+            try {
+                data = await response.json();
+            } catch (error) {
+                data = {};
+            }
+            if (!response.ok) {
+                throw new Error(
+                    data?.error || `请求失败（HTTP ${response.status}）`
+                );
+            }
+            return data;
+        }
+
+        function getPlantDueInfo(plant) {
+            const next = new Date(plant.next_watering_at);
+            if (Number.isNaN(next.getTime())) {
+                return {
+                    tone: "is-healthy",
+                    badge: "待计算",
+                    label: "暂无下次浇水时间",
+                    next,
+                };
+            }
+
+            const diff = next.getTime() - Date.now();
+            if (diff <= 0) {
+                const overdueDays = Math.max(
+                    1,
+                    Math.ceil(-diff / 86400000)
+                );
+                return {
+                    tone: "is-overdue",
+                    badge: "已超时",
+                    label: `已超时 ${overdueDays} 天`,
+                    next,
+                };
+            }
+
+            const days = Math.ceil(diff / 86400000);
+            if (diff <= 86400000) {
+                return {
+                    tone: "is-due",
+                    badge: `即将${plant.care_action}`,
+                    label: `今天需要${plant.care_action}`,
+                    next,
+                };
+            }
+            if (days <= 3) {
+                return {
+                    tone: "is-due",
+                    badge: `即将${plant.care_action}`,
+                    label: `还有 ${days} 天`,
+                    next,
+                };
+            }
+            return {
+                tone: "is-healthy",
+                badge: "状态良好",
+                label: `还有 ${days} 天`,
+                next,
+            };
+        }
+
+        function createMiniButton(label, className = "") {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `mini-btn ${className}`.trim();
+            button.textContent = label;
+            return button;
+        }
+
+        function createPlantImage(plant, className) {
+            const imageWrap = document.createElement("div");
+            imageWrap.className = className;
+            if (plant.has_image && plant.image_url) {
+                const image = document.createElement("img");
+                image.src = `${API_ORIGIN}${plant.image_url}`;
+                image.alt = plant.nickname || plant.flower_name;
+                image.loading = "lazy";
+                image.addEventListener("error", () => {
+                    image.remove();
+                    imageWrap.textContent =
+                        (plant.flower_name || "植").trim().charAt(0);
+                });
+                imageWrap.append(image);
+            } else {
+                imageWrap.textContent =
+                    (plant.flower_name || "植").trim().charAt(0);
+            }
+            return imageWrap;
+        }
+
+        async function waterPlant(plantId, button, keepDetail = false) {
+            button.disabled = true;
+            try {
+                const data = await requestPlantJson(`/plants/${plantId}/water`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({}),
+                });
+                const action = data?.plant?.care_action || "浇水";
+                showPlantToast(`已完成${action}打卡`);
+                await loadPlantArchiveData();
+                if (keepDetail) {
+                    await openPlantDetail(plantId);
+                }
+            } catch (error) {
+                showPlantToast(
+                    error?.message || "浇水打卡失败，请稍后重试",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function changePlantStatus(
+            plantId,
+            status,
+            button,
+            keepDetail = false
+        ) {
+            button.disabled = true;
+            try {
+                await requestPlantJson(`/plants/${plantId}/status`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ status }),
+                });
+                showPlantToast(
+                    status === "archived"
+                        ? "植物已归档"
+                        : "植物已恢复到存活中"
+                );
+                await loadPlantArchiveData();
+                if (keepDetail) {
+                    await openPlantDetail(plantId);
+                }
+            } catch (error) {
+                showPlantToast(
+                    error?.message || "状态更新失败，请稍后重试",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function createPlantCard(plant, mode = "alive") {
+            const card = document.createElement("article");
+            card.className = "plant-card";
+            card.append(createPlantImage(plant, "plant-card-image"));
+
+            const body = document.createElement("div");
+            body.className = "plant-card-body";
+
+            const head = document.createElement("div");
+            head.className = "plant-card-head";
+            const nameWrap = document.createElement("div");
+            nameWrap.className = "plant-card-name";
+            nameWrap.append(
+                createTextElement(
+                    "strong",
+                    "",
+                    plant.nickname || plant.flower_name
+                ),
+                createTextElement(
+                    "small",
+                    "",
+                    plant.nickname
+                        ? plant.flower_name
+                        : "未设置自定义昵称"
+                )
+            );
+
+            const dueInfo = getPlantDueInfo(plant);
+            const badge = createTextElement(
+                "span",
+                `plant-state-badge ${plant.status === "archived"
+                    ? "is-archived"
+                    : dueInfo.tone}`,
+                plant.status === "archived" ? "已归档" : dueInfo.badge
+            );
+            head.append(nameWrap, badge);
+            body.append(head);
+            body.append(
+                createTextElement(
+                    "p",
+                    "plant-card-location",
+                    plant.location
+                        ? `位置：${plant.location}`
+                        : "位置：未填写"
+                )
+            );
+
+            if (plant.status === "archived") {
+                body.append(
+                    createTextElement(
+                        "div",
+                        "plant-card-reminder",
+                        `上次${plant.care_action}：${formatPlantDateTime(
+                            plant.last_watering_at
+                        )}`
+                    )
+                );
+            } else {
+                const reminder = createTextElement(
+                    "div",
+                    `plant-card-reminder ${dueInfo.tone}`,
+                    `${dueInfo.label} · 每 ${plant.watering_cycle_days} 天${
+                        plant.care_action
+                    } · 下次 ${formatPlantDateTime(
+                        plant.next_watering_at
+                    )}`
+                );
+                body.append(reminder);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "plant-card-actions";
+            const detailButton = createMiniButton("查看详情");
+            detailButton.addEventListener("click", () => {
+                openPlantDetail(plant.id);
+            });
+            actions.append(detailButton);
+
+            if (plant.status === "archived") {
+                const restoreButton = createMiniButton(
+                    "恢复存活",
+                    "is-primary"
+                );
+                restoreButton.addEventListener("click", () => {
+                    changePlantStatus(
+                        plant.id,
+                        "alive",
+                        restoreButton,
+                        false
+                    );
+                });
+                actions.append(restoreButton);
+            } else {
+                const waterButton = createMiniButton(
+                    `完成${plant.care_action}`,
+                    "is-primary"
+                );
+                waterButton.addEventListener("click", () => {
+                    waterPlant(plant.id, waterButton, false);
+                });
+                actions.append(waterButton);
+            }
+            body.append(actions);
+            card.append(body);
+            return card;
+        }
+
+        function appendPlantInfo(grid, label, value) {
+            const item = document.createElement("div");
+            item.className = "plant-info-item";
+            item.append(
+                createTextElement("span", "", label),
+                createTextElement("strong", "", value || "—")
+            );
+            grid.append(item);
+        }
+
+        function renderPlantDetail(data) {
+            currentPlantDetailData = data;
+            const plant = data.plant;
+            const careHistory = Array.isArray(data.history)
+                ? data.history
+                : [];
+            const growthHistory = Array.isArray(data.growth)
+                ? data.growth
+                : [];
+            plantStatusFilter.hidden = true;
+            plantContent.replaceChildren();
+
+            const backButton = createMiniButton("← 返回列表");
+            backButton.className = "plant-detail-back";
+            backButton.addEventListener("click", renderCurrentPlantTab);
+            plantContent.append(backButton);
+
+            const head = document.createElement("section");
+            head.className = "plant-detail-head";
+            head.append(createPlantImage(plant, "plant-detail-image"));
+
+            const summary = document.createElement("div");
+            summary.className = "plant-detail-summary";
+            const dueInfo = getPlantDueInfo(plant);
+            summary.append(
+                createTextElement(
+                    "h3",
+                    "",
+                    plant.nickname || plant.flower_name
+                ),
+                createTextElement(
+                    "p",
+                    "",
+                    plant.nickname
+                        ? `花卉名称：${plant.flower_name}`
+                        : "未设置自定义昵称"
+                ),
+                createTextElement(
+                    "p",
+                    "",
+                    plant.status === "archived"
+                        ? "当前状态：已归档"
+                        : `当前状态：${dueInfo.label}（${plant.care_action}）`
+                )
+            );
+
+            const actions = document.createElement("div");
+            actions.className = "plant-detail-actions";
+            if (plant.status === "alive") {
+                const careButton = createMiniButton(
+                    "记录养护",
+                    "is-primary"
+                );
+                careButton.addEventListener("click", () => {
+                    openPlantEventModal(plant, "care");
+                });
+                const growthButton = createMiniButton("添加成长记录");
+                growthButton.addEventListener("click", () => {
+                    openPlantEventModal(plant, "growth");
+                });
+                const settingsButton = createMiniButton("提醒设置");
+                settingsButton.addEventListener("click", () => {
+                    openPlantEventModal(plant, "settings");
+                });
+                const archiveButton = createMiniButton("归档");
+                archiveButton.addEventListener("click", () => {
+                    changePlantStatus(
+                        plant.id,
+                        "archived",
+                        archiveButton,
+                        true
+                    );
+                });
+                actions.append(
+                    careButton,
+                    growthButton,
+                    settingsButton,
+                    archiveButton
+                );
+            } else {
+                const restoreButton = createMiniButton(
+                    "恢复到存活中",
+                    "is-primary"
+                );
+                restoreButton.addEventListener("click", () => {
+                    changePlantStatus(
+                        plant.id,
+                        "alive",
+                        restoreButton,
+                        true
+                    );
+                });
+                actions.append(restoreButton);
+            }
+            summary.append(actions);
+            head.append(summary);
+            plantContent.append(head);
+
+            const infoGrid = document.createElement("div");
+            infoGrid.className = "plant-info-grid";
+            appendPlantInfo(infoGrid, "花卉名称", plant.flower_name);
+            appendPlantInfo(infoGrid, "自定义昵称", plant.nickname);
+            appendPlantInfo(infoGrid, "摆放位置", plant.location);
+            appendPlantInfo(
+                infoGrid,
+                "栽培方式",
+                plant.culture_type === "hydroponic" ? "水培" : "土培"
+            );
+            appendPlantInfo(
+                infoGrid,
+                "添加时间",
+                formatPlantDateTime(plant.added_at)
+            );
+            appendPlantInfo(
+                infoGrid,
+                `上次${plant.care_action}时间`,
+                formatPlantDateTime(plant.last_watering_at)
+            );
+            appendPlantInfo(
+                infoGrid,
+                "养护周期",
+                `每 ${plant.watering_cycle_days} 天`
+            );
+            appendPlantInfo(
+                infoGrid,
+                "建议养护时间",
+                plant.remind_time || "08:00"
+            );
+            appendPlantInfo(
+                infoGrid,
+                `下次${plant.care_action}时间`,
+                formatPlantDateTime(plant.next_watering_at)
+            );
+            plantContent.append(infoGrid);
+
+            const historySection = document.createElement("section");
+            historySection.className = "plant-history";
+            const detailTabs = document.createElement("div");
+            detailTabs.className = "plant-detail-tabs";
+            [
+                ["care", "养护记录"],
+                ["growth", "成长相册"],
+            ].forEach(([value, label]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className =
+                    `plant-detail-tab ${
+                        plantDetailTab === value ? "is-active" : ""
+                    }`.trim();
+                button.textContent =
+                    value === "care"
+                        ? `${label}（${careHistory.length}）`
+                        : `${label}（${growthHistory.length}）`;
+                button.addEventListener("click", () => {
+                    plantDetailTab = value;
+                    renderPlantDetail(currentPlantDetailData);
+                });
+                detailTabs.append(button);
+            });
+            historySection.append(detailTabs);
+
+            historySection.append(
+                createTextElement(
+                    "h4",
+                    "",
+                    plantDetailTab === "care"
+                        ? "养护操作记录"
+                        : "植物成长相册"
+                )
+            );
+            const list = document.createElement("ul");
+            list.className = "plant-history-list";
+            const entries =
+                plantDetailTab === "care"
+                    ? careHistory
+                          .map((entry) => ({
+                              kind: "care",
+                              at: entry.watered_at,
+                              label:
+                                  PLANT_CARE_LABELS[entry.care_type] ||
+                                  "养护记录",
+                              note: entry.note || "完成养护",
+                              imageUrl: null,
+                          }))
+                          .sort(
+                              (left, right) =>
+                                  new Date(right.at).getTime() -
+                                  new Date(left.at).getTime()
+                          )
+                    : growthHistory
+                          .map((entry) => {
+                              const addedAt = new Date(plant.added_at);
+                              const recordedAt = new Date(entry.recorded_at);
+                              const dayNumber = Math.max(
+                                  1,
+                                  Math.floor(
+                                      (recordedAt.getTime() -
+                                          addedAt.getTime()) /
+                                          86400000
+                                  ) + 1
+                              );
+                              return {
+                                  kind: "growth",
+                                  at: entry.recorded_at,
+                                  label: `成长 · 第 ${dayNumber} 天`,
+                                  note:
+                                      entry.note || "添加了成长照片",
+                                  imageUrl: entry.image_url
+                                      ? `${API_ORIGIN}${entry.image_url}`
+                                      : null,
+                              };
+                          })
+                          .sort(
+                              (left, right) =>
+                                  new Date(right.at).getTime() -
+                                  new Date(left.at).getTime()
+                          );
+
+            if (entries.length === 0) {
+                list.append(
+                    createTextElement(
+                        "li",
+                        "plant-empty",
+                        plantDetailTab === "care"
+                            ? "还没有养护记录，可以点击“记录养护”开始。"
+                            : "还没有成长记录，可以点击“添加成长记录”。"
+                    )
+                );
+            } else {
+                entries.forEach((entry) => {
+                    const item = document.createElement("li");
+                    item.className =
+                        `plant-history-item ${
+                            entry.kind === "growth" ? "is-growth" : ""
+                        }`.trim();
+                    const head = document.createElement("div");
+                    head.className = "plant-history-head";
+                    item.append(
+                        head
+                    );
+                    head.append(
+                        createTextElement(
+                            "strong",
+                            "",
+                            formatPlantDateTime(entry.at)
+                        ),
+                        createTextElement(
+                            "span",
+                            `plant-history-badge ${
+                                entry.kind === "growth" ? "is-growth" : ""
+                            }`.trim(),
+                            entry.label
+                        )
+                    );
+                    if (entry.note) {
+                        item.append(
+                            createTextElement(
+                                "p",
+                                "plant-history-note",
+                                entry.note
+                            )
+                        );
+                    }
+                    if (entry.imageUrl) {
+                        const image = document.createElement("img");
+                        image.className = "plant-growth-photo";
+                        image.src = entry.imageUrl;
+                        image.alt = `${plant.flower_name}成长照片`;
+                        image.loading = "lazy";
+                        image.addEventListener("error", () => image.remove());
+                        item.append(image);
+                    }
+                    list.append(item);
+                });
+            }
+            historySection.append(list);
+            plantContent.append(historySection);
+        }
+
+        async function openPlantDetail(plantId, preferredTab = "care") {
+            const requestId = ++plantRequestId;
+            plantDetailTab = preferredTab;
+            currentPlantDetailData = null;
+            plantStatusFilter.hidden = true;
+            plantContent.replaceChildren(
+                createTextElement(
+                    "p",
+                    "plant-empty",
+                    "正在读取植物详情…"
+                )
+            );
+            try {
+                const data = await requestPlantJson(
+                    `/plants/${plantId}`
+                );
+                if (requestId !== plantRequestId) {
+                    return;
+                }
+                renderPlantDetail(data);
+            } catch (error) {
+                if (requestId !== plantRequestId) {
+                    return;
+                }
+                plantContent.replaceChildren(
+                    createTextElement(
+                        "p",
+                        "plant-empty",
+                        error?.message || "植物详情加载失败"
+                    )
+                );
+            }
+        }
+
+        function showPlantEventError(message) {
+            plantEventError.textContent = message;
+            plantEventError.hidden = false;
+        }
+
+        function clearPlantEventError() {
+            plantEventError.textContent = "";
+            plantEventError.hidden = true;
+        }
+
+        function populatePlantCareOptions(cultureType) {
+            const options =
+                PLANT_CARE_OPTIONS[cultureType] ||
+                PLANT_CARE_OPTIONS.soil;
+            plantCareType.replaceChildren(
+                ...options.map(([value, label]) => {
+                    const option = document.createElement("option");
+                    option.value = value;
+                    option.textContent = label;
+                    return option;
+                })
+            );
+        }
+
+        function openPlantEventModal(plant, mode = "care") {
+            plantEventPlant = plant;
+            plantEventMode = mode;
+            plantEventReturnFocus = document.activeElement;
+            clearPlantEventError();
+
+            plantCareFields.hidden = mode !== "care";
+            plantGrowthFields.hidden = mode !== "growth";
+            plantSettingsFields.hidden = mode !== "settings";
+
+            if (mode === "care") {
+                plantEventTitle.textContent = "记录养护";
+                plantEventSubtitle.textContent =
+                    "记录浇水、施肥、修剪、杀虫、换盆等操作。";
+                submitPlantEventBtn.textContent = "保存养护记录";
+                populatePlantCareOptions(plant.culture_type);
+                plantCareTime.value = toDateTimeLocalValue(new Date());
+                plantCareNote.value = "";
+            } else if (mode === "growth") {
+                plantEventTitle.textContent = "添加成长记录";
+                plantEventSubtitle.textContent =
+                    "用照片或文字记录这株植物的变化。";
+                submitPlantEventBtn.textContent = "保存成长记录";
+                plantGrowthImage.value = "";
+                plantGrowthTime.value = toDateTimeLocalValue(new Date());
+                plantGrowthNote.value = "";
+                plantGrowthPreview.replaceChildren(
+                    createTextElement(
+                        "span",
+                        "",
+                        "上传一张成长照片（可选）"
+                    )
+                );
+            } else {
+                plantEventTitle.textContent = "提醒设置";
+                plantEventSubtitle.textContent =
+                    "调整栽培方式、养护周期和建议养护时间。";
+                submitPlantEventBtn.textContent = "保存提醒设置";
+                plantSettingNickname.value = plant.nickname || "";
+                plantSettingLocation.value = plant.location || "";
+                plantSettingCulture.value =
+                    plant.culture_type || "soil";
+                plantSettingCycle.value = String(
+                    plant.watering_cycle_days || 7
+                );
+                plantSettingRemindTime.value =
+                    plant.remind_time || "08:00";
+            }
+
+            plantEventModal.hidden = false;
+            document.body.classList.add("atlas-open");
+            requestAnimationFrame(() => {
+                if (mode === "care") {
+                    plantCareType.focus();
+                } else if (mode === "growth") {
+                    plantGrowthTime.focus();
+                } else {
+                    plantSettingNickname.focus();
+                }
+            });
+        }
+
+        function closePlantEventModal() {
+            if (plantEventModal.hidden) {
+                return;
+            }
+            plantEventModal.hidden = true;
+            if (plantModal.hidden && plantFormModal.hidden) {
+                document.body.classList.remove("atlas-open");
+            }
+            if (
+                plantEventReturnFocus &&
+                typeof plantEventReturnFocus.focus === "function"
+            ) {
+                plantEventReturnFocus.focus();
+            }
+        }
+
+        async function submitPlantEvent(event) {
+            event.preventDefault();
+            clearPlantEventError();
+            if (!plantEventPlant) {
+                return;
+            }
+
+            const plantId = plantEventPlant.id;
+            const originalLabel = submitPlantEventBtn.textContent;
+            submitPlantEventBtn.disabled = true;
+
+            try {
+                if (plantEventMode === "care") {
+                    const caredDate = new Date(plantCareTime.value);
+                    if (Number.isNaN(caredDate.getTime())) {
+                        throw new Error("请选择有效的养护时间");
+                    }
+                    await requestPlantJson(`/plants/${plantId}/care`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            care_type: plantCareType.value,
+                            cared_at: caredDate.toISOString(),
+                            note: plantCareNote.value.trim(),
+                        }),
+                    });
+                    showPlantToast("养护记录已保存");
+                } else if (plantEventMode === "growth") {
+                    const recordedDate = new Date(plantGrowthTime.value);
+                    if (Number.isNaN(recordedDate.getTime())) {
+                        throw new Error("请选择有效的记录时间");
+                    }
+                    const note = plantGrowthNote.value.trim();
+                    const imageFile = plantGrowthImage.files?.[0];
+                    if (!note && !imageFile) {
+                        throw new Error("请填写成长文字或选择一张照片");
+                    }
+                    const formData = new FormData();
+                    formData.append(
+                        "recorded_at",
+                        recordedDate.toISOString()
+                    );
+                    formData.append("note", note);
+                    if (imageFile) {
+                        formData.append(
+                            "image",
+                            imageFile,
+                            imageFile.name || "growth.jpg"
+                        );
+                    }
+                    await requestPlantJson(
+                        `/plants/${plantId}/growth`,
+                        {
+                            method: "POST",
+                            body: formData,
+                        }
+                    );
+                    showPlantToast("成长记录已添加");
+                } else {
+                    const cycle = Number(plantSettingCycle.value);
+                    const remindTime =
+                        plantSettingRemindTime.value || "08:00";
+                    if (
+                        !Number.isInteger(cycle) ||
+                        cycle < 1 ||
+                        cycle > 365
+                    ) {
+                        throw new Error(
+                            "养护周期应为 1 到 365 的整数天数"
+                        );
+                    }
+                    await requestPlantJson(
+                        `/plants/${plantId}/settings`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({
+                                nickname:
+                                    plantSettingNickname.value.trim(),
+                                location:
+                                    plantSettingLocation.value.trim(),
+                                culture_type:
+                                    plantSettingCulture.value,
+                                watering_cycle_days: cycle,
+                                remind_time: remindTime,
+                            }),
+                        }
+                    );
+                    showPlantToast("提醒设置已更新");
+                }
+
+                closePlantEventModal();
+                await loadPlantArchiveData();
+                await openPlantDetail(
+                    plantId,
+                    plantEventMode === "growth" ? "growth" : "care"
+                );
+            } catch (error) {
+                showPlantEventError(
+                    error?.message || "保存失败，请稍后重试"
+                );
+            } finally {
+                submitPlantEventBtn.disabled = false;
+                submitPlantEventBtn.textContent = originalLabel;
+            }
+        }
+
+        function updatePlantCounts() {
+            const aliveCount = plantArchive.filter(
+                (plant) => plant.status === "alive"
+            ).length;
+            const archivedCount = plantArchive.filter(
+                (plant) => plant.status === "archived"
+            ).length;
+            const pendingCount =
+                (reminderData.overdue?.length || 0) +
+                (reminderData.due_soon?.length || 0);
+
+            alivePlantCount.textContent = String(aliveCount);
+            archivedPlantCount.textContent = String(archivedCount);
+            collectionPlantCount.textContent = String(
+                aliveCount + archivedCount
+            );
+            reminderPlantCount.textContent = String(pendingCount);
+            reminderCount.textContent = String(pendingCount);
+            reminderCount.hidden = pendingCount === 0;
+            homeAliveCount.textContent = String(aliveCount);
+            homeArchivedCount.textContent = String(archivedCount);
+            homeOverdueCount.textContent = String(
+                reminderData.overdue?.length || 0
+            );
+            homeDueSoonCount.textContent = String(
+                reminderData.due_soon?.length || 0
+            );
+        }
+
+        function renderReminderGroup(title, plants) {
+            const section = document.createElement("section");
+            section.className = "reminder-section";
+            section.append(
+                createTextElement("h3", "", `${title}（${plants.length}）`)
+            );
+            if (plants.length === 0) {
+                section.append(
+                    createTextElement(
+                        "p",
+                        "plant-empty",
+                        "这一分组暂时没有需要提醒的植物。"
+                    )
+                );
+                return section;
+            }
+
+            const grid = document.createElement("div");
+            grid.className = "plant-grid";
+            plants.forEach((plant) => {
+                grid.append(createPlantCard(plant, "reminder"));
+            });
+            section.append(grid);
+            return section;
+        }
+
+        function renderCurrentPlantTab() {
+            plantTabs.forEach((tab) => {
+                tab.classList.toggle(
+                    "is-active",
+                    tab.dataset.plantTab === plantActiveTab
+                );
+            });
+            plantStatusFilter.hidden = plantActiveTab === "reminders";
+            plantStatusButtons.forEach((button) => {
+                button.classList.toggle(
+                    "is-active",
+                    button.dataset.plantStatus === plantCollectionFilter
+                );
+            });
+            updatePlantCounts();
+            renderHomeReminderPreview();
+            plantContent.replaceChildren();
+
+            if (plantActiveTab === "reminders") {
+                plantModalTitle.textContent = "养护提醒";
+                plantModalSubtitle.textContent =
+                    "列出已超时以及 3 天内即将需要浇水的存活植物。";
+                const summary = document.createElement("div");
+                summary.className = "reminder-summary";
+                [
+                    ["已超时", reminderData.overdue?.length || 0],
+                    ["3 天内待养护", reminderData.due_soon?.length || 0],
+                ].forEach(([label, count]) => {
+                    const item = document.createElement("div");
+                    item.className = "reminder-summary-item";
+                    item.append(
+                        createTextElement("strong", "", String(count)),
+                        createTextElement("span", "", label)
+                    );
+                    summary.append(item);
+                });
+                plantContent.append(
+                    summary,
+                    renderReminderGroup(
+                        "已超时",
+                        reminderData.overdue || []
+                    ),
+                    renderReminderGroup(
+                        "即将需要养护",
+                        reminderData.due_soon || []
+                    )
+                );
+                return;
+            }
+
+            const archived = plantCollectionFilter === "archived";
+            plantModalTitle.textContent = archived
+                ? "已归档植物"
+                : "我的植物";
+            plantModalSubtitle.textContent = archived
+                ? "归档的植物不会出现在养护提醒中。"
+                : "记录每株植物的浇水周期和养护历史。";
+            const plants = plantArchive.filter((plant) =>
+                archived
+                    ? plant.status === "archived"
+                    : plant.status === "alive"
+            );
+            plantContent.append(
+                createTextElement(
+                    "div",
+                    "plant-toolbar-note",
+                    archived
+                        ? `共归档 ${plants.length} 株植物`
+                        : `共记录 ${plants.length} 株存活植物`
+                )
+            );
+            if (plants.length === 0) {
+                plantContent.append(
+                    createTextElement(
+                        "p",
+                        "plant-empty",
+                        archived
+                            ? "还没有已归档的植物。"
+                            : "还没有植物档案，完成识别后点击“添加到我的植物”。"
+                    )
+                );
+                return;
+            }
+            const grid = document.createElement("div");
+            grid.className = "plant-grid";
+            plants.forEach((plant) => {
+                grid.append(createPlantCard(plant, plantCollectionFilter));
+            });
+            plantContent.append(grid);
+        }
+
+        async function loadPlantArchiveData() {
+            const requestId = ++plantRequestId;
+            plantContent.replaceChildren(
+                createTextElement(
+                    "p",
+                    "plant-empty",
+                    "正在读取本地植物档案…"
+                )
+            );
+            try {
+                const [plantsData, remindersResponse] = await Promise.all([
+                    requestPlantJson("/plants"),
+                    requestPlantJson("/reminders?within_days=3"),
+                ]);
+                if (requestId !== plantRequestId) {
+                    return;
+                }
+                plantArchive = Array.isArray(plantsData.plants)
+                    ? plantsData.plants
+                    : [];
+                reminderData = remindersResponse || {
+                    overdue: [],
+                    due_soon: [],
+                    within_days: 3,
+                };
+                renderCurrentPlantTab();
+            } catch (error) {
+                if (requestId !== plantRequestId) {
+                    return;
+                }
+                plantContent.replaceChildren(
+                    createTextElement(
+                        "p",
+                        "plant-empty",
+                        "植物档案加载失败，请确认本地后端已启动后重试。"
+                    )
+                );
+            }
+        }
+
+        async function refreshReminderBadge() {
+            await refreshHomeDashboard();
+        }
+
+        function openPlantModal(tab = "alive") {
+            closeAtlas();
+            closePlantForm();
+            plantReturnFocus = document.activeElement;
+            if (tab === "reminders") {
+                plantActiveTab = "reminders";
+            } else {
+                plantActiveTab = "collection";
+                if (tab === "archived" || tab === "alive") {
+                    plantCollectionFilter = tab;
+                }
+            }
+            plantModal.hidden = false;
+            document.body.classList.add("atlas-open");
+            loadPlantArchiveData();
+            requestAnimationFrame(() => {
+                const activeTab = plantTabs.find(
+                    (item) => item.dataset.plantTab === plantActiveTab
+                );
+                activeTab?.focus();
+            });
+        }
+
+        function closePlantModal() {
+            if (plantModal.hidden) {
+                return;
+            }
+            plantModal.hidden = true;
+            if (plantFormModal.hidden && plantEventModal.hidden) {
+                document.body.classList.remove("atlas-open");
+            }
+            if (
+                plantReturnFocus &&
+                typeof plantReturnFocus.focus === "function"
+            ) {
+                plantReturnFocus.focus();
+            }
+        }
+
+        function showPlantFormError(message) {
+            plantFormError.textContent = message;
+            plantFormError.hidden = false;
+        }
+
+        function clearPlantFormError() {
+            plantFormError.textContent = "";
+            plantFormError.hidden = true;
+        }
+
+        function openPlantForm() {
+            if (!lastResultSnapshot) {
+                showPlantToast("请先完成一次单张识别", true);
+                return;
+            }
+            closeAtlas();
+            closePlantModal();
+            plantFormReturnFocus = document.activeElement;
+
+            plantFormFlowerName.value = formatBilingualName(
+                lastResultSnapshot.mainCn,
+                lastResultSnapshot.mainEn
+            );
+            plantFormNickname.value = "";
+            plantFormLocation.value = "";
+            plantFormCulture.value = "soil";
+            plantFormRemindTime.value = "08:00";
+            plantFormCycle.value = "7";
+            plantFormLastWater.value = toDateTimeLocalValue(new Date());
+            clearPlantFormError();
+
+            plantFormImageWrap.replaceChildren();
+            if (previewUrl) {
+                const image = document.createElement("img");
+                image.src = previewUrl;
+                image.alt = "添加到植物档案的识别图片";
+                plantFormImageWrap.append(image);
+            } else {
+                plantFormImageWrap.append(
+                    createTextElement("span", "", "使用本次识别图片")
+                );
+            }
+
+            plantFormModal.hidden = false;
+            document.body.classList.add("atlas-open");
+            requestAnimationFrame(() => plantFormFlowerName.focus());
+        }
+
+        function closePlantForm() {
+            if (plantFormModal.hidden) {
+                return;
+            }
+            plantFormModal.hidden = true;
+            if (plantModal.hidden) {
+                document.body.classList.remove("atlas-open");
+            }
+            if (
+                plantFormReturnFocus &&
+                typeof plantFormReturnFocus.focus === "function"
+            ) {
+                plantFormReturnFocus.focus();
+            }
+        }
+
+        async function submitPlantForm(event) {
+            event.preventDefault();
+            clearPlantFormError();
+
+            const flowerName = plantFormFlowerName.value.trim();
+            const cycle = Number(plantFormCycle.value);
+            const lastWaterValue = plantFormLastWater.value;
+            const lastWaterDate = new Date(lastWaterValue);
+
+            if (!flowerName) {
+                showPlantFormError("请填写花卉名称。");
+                plantFormFlowerName.focus();
+                return;
+            }
+            if (!Number.isInteger(cycle) || cycle < 1 || cycle > 365) {
+                showPlantFormError("浇水周期应为 1 到 365 的整数天数。");
+                plantFormCycle.focus();
+                return;
+            }
+            if (
+                !lastWaterValue ||
+                Number.isNaN(lastWaterDate.getTime())
+            ) {
+                showPlantFormError("请选择有效的上次浇水时间。");
+                plantFormLastWater.focus();
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("flower_name", flowerName);
+            formData.append("nickname", plantFormNickname.value.trim());
+            formData.append("location", plantFormLocation.value.trim());
+            formData.append("culture_type", plantFormCulture.value);
+            formData.append(
+                "remind_time",
+                plantFormRemindTime.value || "08:00"
+            );
+            formData.append(
+                "last_watering_at",
+                lastWaterDate.toISOString()
+            );
+            formData.append("watering_cycle_days", String(cycle));
+            if (selectedFile) {
+                formData.append(
+                    "image",
+                    selectedFile,
+                    selectedFile.name || "plant.jpg"
+                );
+            }
+
+            submitPlantFormBtn.disabled = true;
+            submitPlantFormBtn.textContent = "保存中…";
+            try {
+                await requestPlantJson("/plants", {
+                    method: "POST",
+                    body: formData,
+                });
+                closePlantForm();
+                showPlantToast("已添加到我的植物");
+                await refreshReminderBadge();
+            } catch (error) {
+                showPlantFormError(
+                    error?.message || "保存失败，请稍后重试。"
+                );
+            } finally {
+                submitPlantFormBtn.disabled = false;
+                submitPlantFormBtn.textContent = "保存到我的植物";
+            }
+        }
+
         function formatFileSize(bytes) {
             if (bytes < 1024) {
                 return `${bytes} B`;
@@ -2288,6 +5205,9 @@
             }
             if (file.size === 0) {
                 return "图片文件为空，请重新选择。";
+            }
+            if (file.size > MAX_IMAGE_BYTES) {
+                return "图片不能超过 10MB，请压缩后重试。";
             }
 
             const type = (file.type || "").toLowerCase();
@@ -2330,6 +5250,7 @@
             resultPlaceholder.hidden = false;
             lastResultSnapshot = null;
             top3List.replaceChildren();
+            clearCareAdvice();
             mainClassName.textContent = "—";
             mainConfidence.textContent = "—";
             profileEnglish.textContent = "—";
@@ -2565,6 +5486,179 @@
                     });
                 });
             });
+        }
+
+        const CARE_ADVICE_FIELDS = [
+            ["light", "光照"],
+            ["watering", "浇水"],
+            ["temperature", "温度"],
+            ["fertilizing", "施肥"],
+            ["pest_control", "病虫害提示"],
+        ];
+        const PLANT_CARE_LABELS = {
+            watering: "浇水",
+            change_water: "换水",
+            fertilizing: "施肥",
+            pruning: "修剪",
+            pest_control: "杀虫打药",
+            repotting: "换盆",
+            nutrient_solution: "添加营养液",
+            other: "其他养护",
+        };
+        const PLANT_CARE_OPTIONS = {
+            soil: [
+                ["watering", "浇水"],
+                ["fertilizing", "施肥"],
+                ["pruning", "修剪"],
+                ["pest_control", "杀虫打药"],
+                ["repotting", "换盆"],
+                ["other", "其他养护"],
+            ],
+            hydroponic: [
+                ["change_water", "换水"],
+                ["nutrient_solution", "添加营养液"],
+                ["pruning", "修剪"],
+                ["pest_control", "杀虫打药"],
+                ["repotting", "换盆"],
+                ["other", "其他养护"],
+            ],
+        };
+
+        function clearCareAdvice() {
+            careRequestId += 1;
+            careAdviceLoaded = false;
+            careExpanded = false;
+            careCurrentRecognition = null;
+            carePanel.hidden = true;
+            carePanel.classList.remove("is-expanded");
+            careToggleBtn.setAttribute("aria-expanded", "false");
+            careToggleLabel.textContent = "查看建议";
+            careBody.hidden = true;
+            careGrid.hidden = true;
+            careGrid.replaceChildren();
+            careStatus.hidden = false;
+            careStatus.textContent =
+                "点击“查看养护建议”后按当前识别结果生成。";
+            careBadge.textContent = "按需生成";
+        }
+
+        function prepareCareAdvice(recognition) {
+            careRequestId += 1;
+            careAdviceLoaded = false;
+            careExpanded = true;
+            careCurrentRecognition = recognition;
+            carePanel.hidden = false;
+            carePanel.classList.add("is-expanded");
+            careToggleBtn.setAttribute("aria-expanded", "true");
+            careToggleLabel.textContent = "收起";
+            careBody.hidden = false;
+            careGrid.hidden = true;
+            careGrid.replaceChildren();
+            careStatus.hidden = false;
+            careStatus.textContent = "正在生成养护建议…";
+            careBadge.textContent = "正在生成";
+            requestCareAdvice(recognition);
+        }
+
+        function showCareFallback(requestId) {
+            if (requestId !== careRequestId) {
+                return;
+            }
+            careAdviceLoaded = true;
+            carePanel.hidden = false;
+            careGrid.hidden = true;
+            careGrid.replaceChildren();
+            careStatus.hidden = false;
+            careStatus.textContent = "养护建议暂时无法生成";
+            careBadge.textContent = "暂不可用";
+        }
+
+        function renderCareAdvice(data, requestId) {
+            if (requestId !== careRequestId) {
+                return;
+            }
+
+            const advice = data?.advice;
+            if (!data?.available || !advice || typeof advice !== "object") {
+                showCareFallback(requestId);
+                return;
+            }
+
+            const items = CARE_ADVICE_FIELDS.map(([key, label]) => {
+                const value = String(advice[key] || "").trim();
+                if (!value) {
+                    return null;
+                }
+
+                const item = document.createElement("div");
+                item.className = "care-item";
+                item.append(
+                    createTextElement("strong", "", label),
+                    createTextElement("p", "", value)
+                );
+                return item;
+            }).filter(Boolean);
+
+            if (items.length !== CARE_ADVICE_FIELDS.length) {
+                showCareFallback(requestId);
+                return;
+            }
+
+            careGrid.replaceChildren(...items);
+            careGrid.hidden = false;
+            careStatus.hidden = true;
+            careBadge.textContent =
+                data.source === "local" ? "本地资料" : "AI 生成";
+            careAdviceLoaded = true;
+            carePanel.hidden = false;
+        }
+
+        async function requestCareAdvice(recognition) {
+            const requestId = ++careRequestId;
+            carePanel.hidden = false;
+            careAdviceLoaded = false;
+            careGrid.hidden = true;
+            careGrid.replaceChildren();
+            careStatus.hidden = false;
+            careStatus.textContent = "正在生成养护建议…";
+            careBadge.textContent = "正在生成";
+
+            try {
+                const response = await fetch(CARE_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(recognition),
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || !data?.available) {
+                    throw new Error(
+                        data?.message || "养护建议暂时无法生成"
+                    );
+                }
+                renderCareAdvice(data, requestId);
+            } catch (error) {
+                showCareFallback(requestId);
+            }
+        }
+
+        function toggleCareAdvice() {
+            if (careExpanded) {
+                careExpanded = false;
+                carePanel.classList.remove("is-expanded");
+                careToggleBtn.setAttribute("aria-expanded", "false");
+                careToggleLabel.textContent = "查看建议";
+                careBody.hidden = true;
+                return;
+            }
+
+            careExpanded = true;
+            carePanel.classList.add("is-expanded");
+            careToggleBtn.setAttribute("aria-expanded", "true");
+            careToggleLabel.textContent = "收起";
+            careBody.hidden = false;
+            if (!careAdviceLoaded && careCurrentRecognition) {
+                requestCareAdvice(careCurrentRecognition);
+            }
         }
 
         function roundedRectPath(context, x, y, width, height, radius) {
@@ -3109,6 +6203,17 @@
                     resultContent.classList.add("is-visible");
                 });
             });
+
+            prepareCareAdvice({
+                main_name: mainCn,
+                main_en: mainEn,
+                conf: confidence,
+                top3: top3.map((item) => ({
+                    cn: item.cn,
+                    en: item.en,
+                    conf: item.confidence,
+                })),
+            });
         }
 
         async function requestPrediction(file) {
@@ -3287,6 +6392,7 @@
                 return;
             }
 
+            hideResult();
             batchPanel.hidden = false;
             batchProgressFill.style.width = "0%";
             batchProgressText.textContent = `0 / ${validFiles.length}`;
@@ -3339,7 +6445,7 @@
             } catch (error) {
                 if (error instanceof TypeError) {
                     showError(
-                        "无法连接到识别服务，请确认后端已启动并允许跨域访问后重试。"
+                        "无法连接到识别服务，请确认后端已启动并从服务地址访问页面。"
                     );
                 } else {
                     showError(error?.message || "识别失败，请稍后重试。");
@@ -3428,6 +6534,118 @@
             handleFile(ensureFileName(file, "pasted-image"));
         });
 
+        addPlantBtn.addEventListener("click", openPlantForm);
+        careToggleBtn.addEventListener("click", toggleCareAdvice);
+        brandHome.addEventListener("click", (event) => {
+            event.preventDefault();
+            showPrimaryView("home");
+        });
+        homeBtn.addEventListener("click", () => showPrimaryView("home"));
+        navRecognizeBtn.addEventListener("click", () => {
+            showPrimaryView("recognize");
+        });
+        homeStartBtn.addEventListener("click", () => {
+            showPrimaryView("recognize");
+        });
+        homePlantsBtn.addEventListener("click", () => {
+            openPlantModal("alive");
+        });
+        homeActionButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const action = button.dataset.homeAction;
+                if (action === "recognize") {
+                    showPrimaryView("recognize");
+                } else if (action === "plants") {
+                    openPlantModal("alive");
+                } else if (action === "reminders") {
+                    openPlantModal("reminders");
+                } else if (action === "atlas") {
+                    openAtlas();
+                }
+            });
+        });
+        plantsBtn.addEventListener("click", () => openPlantModal("alive"));
+        remindersBtn.addEventListener("click", () => {
+            openPlantModal("reminders");
+        });
+        plantModalCloseBtn.addEventListener("click", closePlantModal);
+        document.querySelectorAll("[data-plant-close]").forEach((element) => {
+            element.addEventListener("click", closePlantModal);
+        });
+        plantTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                plantActiveTab =
+                    tab.dataset.plantTab || "collection";
+                renderCurrentPlantTab();
+            });
+        });
+        plantStatusButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                plantCollectionFilter =
+                    button.dataset.plantStatus || "alive";
+                plantActiveTab = "collection";
+                renderCurrentPlantTab();
+            });
+        });
+        plantFormCloseBtn.addEventListener("click", closePlantForm);
+        cancelPlantFormBtn.addEventListener("click", closePlantForm);
+        document
+            .querySelectorAll("[data-plant-form-close]")
+            .forEach((element) => {
+                element.addEventListener("click", closePlantForm);
+            });
+        plantForm.addEventListener("submit", submitPlantForm);
+        plantEventCloseBtn.addEventListener("click", closePlantEventModal);
+        cancelPlantEventBtn.addEventListener(
+            "click",
+            closePlantEventModal
+        );
+        document
+            .querySelectorAll("[data-plant-event-close]")
+            .forEach((element) => {
+                element.addEventListener(
+                    "click",
+                    closePlantEventModal
+                );
+            });
+        plantEventForm.addEventListener("submit", submitPlantEvent);
+        plantGrowthImage.addEventListener("change", (event) => {
+            const file = event.target.files?.[0];
+            plantGrowthPreview.replaceChildren();
+            if (!file) {
+                plantGrowthPreview.append(
+                    createTextElement(
+                        "span",
+                        "",
+                        "上传一张成长照片（可选）"
+                    )
+                );
+                return;
+            }
+            const imageError = validateImageFile(file);
+            if (imageError) {
+                showPlantEventError(imageError);
+                event.target.value = "";
+                plantGrowthPreview.append(
+                    createTextElement(
+                        "span",
+                        "",
+                        "上传一张成长照片（可选）"
+                    )
+                );
+                return;
+            }
+            clearPlantEventError();
+            const reader = new FileReader();
+            reader.addEventListener("load", () => {
+                const image = document.createElement("img");
+                image.src = reader.result;
+                image.alt = "成长照片预览";
+                plantGrowthPreview.replaceChildren(image);
+            });
+            reader.readAsDataURL(file);
+        });
+
         recognizeBtn.addEventListener("click", recognizeFlower);
         resetBtn.addEventListener("click", resetPage);
         exportCardBtn.addEventListener("click", exportResultCard);
@@ -3443,7 +6661,16 @@
             element.addEventListener("click", closeAtlas);
         });
         window.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !atlasModal.hidden) {
+            if (event.key !== "Escape") {
+                return;
+            }
+            if (!plantEventModal.hidden) {
+                closePlantEventModal();
+            } else if (!plantFormModal.hidden) {
+                closePlantForm();
+            } else if (!plantModal.hidden) {
+                closePlantModal();
+            } else if (!atlasModal.hidden) {
                 closeAtlas();
             }
         });
@@ -3454,6 +6681,8 @@
             }
             batchPreviewUrls.forEach((url) => URL.revokeObjectURL(url));
         });
+
+        showPrimaryView("home");
     </script>
 </body>
 </html>

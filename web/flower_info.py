@@ -19,21 +19,49 @@ FLOWER_DETAILS = {
             "喜阳光充足、温暖的环境，耐寒性中等，适宜静水栽培，"
             "水深50-100cm，忌浑浊水和荫蔽"
         ),
+        "care": {
+            "light": "喜充足阳光，避免长期荫蔽。",
+            "watering": "保持静水或浅水环境，水深约50-100cm，忌浑浊水。",
+            "temperature": "喜温暖，耐寒性中等，越冬时注意防冻。",
+            "fertilizing": "生长期可少量补充水生植物肥，避免过量。",
+            "pest_control": "留意蚜虫和叶斑，保持水质清洁并加强通风。",
+        },
     },
     "rose": {
         "scientific_name": "Rosa rugosa",
         "growth_status": "落叶灌木，茎常具皮刺，羽状复叶，花单生或簇生，花色丰富。",
         "growth_habits": "喜阳光充足、通风良好，耐寒，宜疏松肥沃且排水良好的土壤。",
+        "care": {
+            "light": "喜充足阳光和良好通风。",
+            "watering": "见干见湿，避免盆土长期积水。",
+            "temperature": "耐寒性较强，夏季高温时适当遮阴通风。",
+            "fertilizing": "生长期薄肥勤施，花期前可补充磷钾肥。",
+            "pest_control": "常见蚜虫、红蜘蛛，定期检查叶背并保持通风。",
+        },
     },
     "sunflower": {
         "scientific_name": "Helianthus annuus",
         "growth_status": "一年生草本，茎直立，头状花序大而明显，花期夏季至秋季。",
         "growth_habits": "喜充足阳光，耐旱，宜排水良好的土壤。",
+        "care": {
+            "light": "喜充足直射光。",
+            "watering": "生长期保持土壤湿润，开花后避免积水，较耐旱。",
+            "temperature": "喜温暖，幼苗期注意防低温。",
+            "fertilizing": "前期少施氮肥，现蕾和花期适量补充磷钾肥。",
+            "pest_control": "注意蚜虫、螟虫和菌核病，避免种植过密。",
+        },
     },
     "primula": {
         "scientific_name": "Primula spp.",
         "growth_status": "多为多年生草本，基生叶，花色丰富，多在早春开花。",
         "growth_habits": "喜凉爽、湿润和半阴环境，忌高温强光。",
+        "care": {
+            "light": "喜明亮散射光或半阴，避免强光直晒。",
+            "watering": "保持土壤湿润但不积水。",
+            "temperature": "喜凉爽，忌高温，夏季注意降温和通风。",
+            "fertilizing": "生长期薄肥勤施，花期减少浓肥。",
+            "pest_control": "注意灰霉病和蚜虫，避免叶面积水并加强通风。",
+        },
     },
     "daffodil": {
         "scientific_name": "Narcissus pseudonarcissus",
@@ -531,3 +559,10 @@ FLOWER_DETAILS = {
 def get_flower_details(english_name):
     """根据英文类别名返回扩展资料，缺失时返回占位说明。"""
     return FLOWER_DETAILS.get(english_name, DEFAULT_DETAILS.copy())
+
+
+def get_local_care_advice(english_name):
+    """返回图鉴中已有的固定养护建议，没有时返回 None。"""
+    details = FLOWER_DETAILS.get(english_name, {})
+    care = details.get("care")
+    return care.copy() if care else None

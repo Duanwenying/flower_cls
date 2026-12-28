@@ -1,12 +1,14 @@
-torch
-torchvision
-numpy
-scipy
-matplotlib
-seaborn
-pandas
-scikit-learn
-tqdm
-Pillow
-opencv-python
-Flask
+# PyTorch 与 torchvision 需按 README 的 CUDA 说明成对安装
+torch==2.11.0
+torchvision==0.26.0
+
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.9
+seaborn==0.13.2
+pandas==2.3.3
+scikit-learn==1.7.2
+tqdm==4.70.2
+Pillow==12.3.0
+opencv-python==5.1.0.95
+Flask==3.1.3

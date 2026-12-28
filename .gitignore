@@ -19,6 +19,11 @@ Thumbs.db
 data/flowers-102/jpg/
 data/flowers-102/*.tgz
 save_model/**/*.pth
+flower_models.zip
+
+# 本地个人植物档案
+data/plants.db
+data/plants.db-*
 
 # 临时文件
 *.tmp

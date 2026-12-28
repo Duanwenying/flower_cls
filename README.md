@@ -17,6 +17,12 @@
 - 提供 Flowers102 全部 102 类中英文名称与花种扩展资料
 - 前端内置带缩略图的 102 类花卉图鉴，支持中文、英文和拉丁学名搜索
 - 支持将单张识别结果导出为包含图片、Top3 和花种资料的 PNG 卡片
+- 支持单张识别结果生成五项养护建议，本地资料优先、大模型补充
+- 使用 SQLite 保存本地“我的植物”档案，支持存活/归档、浇水打卡和详情历史
+- 提供养护提醒页面，列出已超时和 3 天内即将需要浇水的植物
+- 支持土培/水培以及浇水、换水、施肥、修剪、杀虫、换盆、营养液等多维养护记录
+- 植物详情包含“养护记录 / 成长相册”两个内容标签，可保存成长照片和文字时间线
+- 支持设置栽培方式、养护周期和建议养护时间
 
 ## 项目结构
 
@@ -33,7 +39,8 @@ flower_cls/
 │   ├── gradcam.py             # 原生 Grad-CAM 可视化
 │   └── plots.py               # 实验曲线、对比图与汇总表
 ├── data/
-│   └── flowers-102/           # Flowers102 原始 jpg 图片与标签文件
+│   ├── flowers-102/           # Flowers102 原始 jpg 图片与标签文件
+│   └── plants.db              # 本地植物档案与浇水历史，运行时自动创建
 ├── save_model/
 │   ├── exp0/best.pth
 │   ├── exp1/best.pth
@@ -55,12 +62,17 @@ flower_cls/
 │       └── weak_classes.png   # 低 F1 类别柱状图
 ├── web/
 │   ├── app.py                 # Flask 推理后端，端口 5000
+│   ├── plants.py              # 我的植物、养护提醒与打卡接口
+│   ├── plant_store.py         # SQLite 植物档案存储
+│   ├── image_utils.py         # 上传图片大小、格式、像素与 MIME 校验
 │   ├── class_map.py           # Flowers102 完整中英文类别映射
 │   ├── flower_info.py         # 102 类花卉的学名、生长状态和习性资料
 │   ├── static/atlas/          # 102 类花卉图鉴缩略图
 │   ├── static/samples/        # 前端一键体验示例图片
 │   ├── bg.jpg                 # 前端页面背景图
 │   └── index.html             # 单文件前端页面
+├── tests/
+│   └── test_core.py           # 数据、指标、图片校验与植物接口回归测试
 ├── requirements.txt
 └── README.md
 ```
@@ -80,8 +92,9 @@ flower_cls/
 - Python 3.10.22
 - PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128
 - CUDA 12.8，可用 GPU
-- Flask 3.1.3、scikit-learn 1.7.2
-- pandas 2.3.3、matplotlib 3.10.9、OpenCV 5.1.0
+- NumPy 2.2.6、SciPy 1.15.3、pandas 2.3.3、scikit-learn 1.7.2
+- matplotlib 3.10.9、seaborn 0.13.2、OpenCV 5.1.0
+- Flask 3.1.3、Pillow 12.3.0、tqdm 4.70.2
 
 ### 安装依赖
 
@@ -92,7 +105,9 @@ cd flower_cls
 python -m pip install -r requirements.txt
 ```
 
-如需 GPU 训练，请先根据本机 CUDA 版本安装对应的 PyTorch 和 torchvision，再安装其他依赖。
+如需 GPU 训练，请先根据本机 CUDA 版本安装对应的 PyTorch 和 torchvision，再执行
+`python -m pip install -r requirements.txt`。`requirements.txt` 已锁定到当前实测版本；
+已安装的 `+cu128` 本地版本满足其中的 PyTorch 版本约束。
 
 ## 模型权重
 
@@ -338,7 +353,7 @@ python -m web.app
 python web\app.py
 ```
 
-服务默认监听 `0.0.0.0:5000`，提供页面、图鉴、健康检查和预测接口：
+服务默认仅监听 `127.0.0.1:5000`，提供页面、图鉴、健康检查、预测和植物档案接口：
 
 ```text
 GET  http://127.0.0.1:5000/
@@ -348,7 +363,38 @@ GET  http://127.0.0.1:5000/classes
 POST http://127.0.0.1:5000/predict
 Content-Type: multipart/form-data
 字段名：image
+POST http://127.0.0.1:5000/care
+Content-Type: application/json
+GET  http://127.0.0.1:5000/plants
+POST http://127.0.0.1:5000/plants
+GET  http://127.0.0.1:5000/plants/<id>
+GET  http://127.0.0.1:5000/plants/<id>/image
+POST http://127.0.0.1:5000/plants/<id>/water
+POST http://127.0.0.1:5000/plants/<id>/care
+POST http://127.0.0.1:5000/plants/<id>/growth
+GET  http://127.0.0.1:5000/plants/<id>/growth/<record_id>/image
+POST http://127.0.0.1:5000/plants/<id>/settings
+POST http://127.0.0.1:5000/plants/<id>/status
+GET  http://127.0.0.1:5000/reminders
 ```
+
+可通过环境变量调整监听地址和端口：
+
+```powershell
+$env:FLOWER_HOST="127.0.0.1"
+$env:FLOWER_PORT="5000"
+python -m web.app
+```
+
+默认不允许跨域，页面通过 Flask 的同源地址调用接口。只有确实需要从其他页面访问时，
+才通过 `CORS_ORIGINS` 配置逗号分隔的来源白名单，例如：
+
+```powershell
+$env:CORS_ORIGINS="http://127.0.0.1:5000,http://localhost:5000"
+```
+
+如果需要从局域网其他设备访问，必须显式设置 `FLOWER_HOST=0.0.0.0`。此时服务没有登录鉴权，
+只应在可信局域网中短时使用，不应直接暴露到公网。
 
 后端行为：
 
@@ -363,8 +409,51 @@ Content-Type: multipart/form-data
 - 置信度乘以 100 并保留两位小数
 - 返回中文和英文类别名称
 - 返回 Flowers102 全部 102 类花卉的拉丁学名、生长状态和生长习性资料
-- 开启 CORS，允许前端跨域访问
-- 校验缺失字段、空文件、非图片和损坏图片
+- 默认关闭跨域，仅允许同源访问，并返回基础安全响应头
+- 校验缺失字段、空文件、文件大小、图片像素、格式和损坏图片
+- 图片单文件上限为 10MB，分辨率上限为 2500 万像素
+- 请求体上限为 12MB，超限时返回 JSON 格式的 HTTP 413
+- 单张识别后通过 `POST /care` 生成养护建议
+- `lotus`、`rose`、`sunflower`、`primula` 优先使用本地固定养护资料
+- 本地没有养护资料时，调用 OpenAI 兼容大模型接口
+- `/care` 只接受 Flowers102 中已登记的英文类别，并重新生成受信任的中文名称
+- 大模型调用失败时返回“养护建议暂时无法生成”，不影响识别结果
+- 使用 SQLite 在 `data/plants.db` 保存本地个人植物档案
+- 植物字段包括花卉名称、昵称、位置、添加时间、上次浇水时间、周期、图片和状态
+- 植物字段同时保存栽培方式和建议养护时间
+- 支持将植物归档或恢复到存活中
+- 支持完成浇水打卡并写入历史记录
+- 支持按土培/水培动态记录浇水、换水、施肥、修剪、杀虫、换盆和营养液
+- 只有浇水或换水记录会重置提醒周期
+- 支持上传成长照片和文字，详情页按时间倒序展示养护与成长内容
+- `/reminders` 默认返回已超时和 3 天内即将需要养护的存活植物
+
+### 大模型养护建议环境变量
+
+API Key 只从环境变量读取，不要写入代码或前端。PowerShell 示例：
+
+```powershell
+$env:LLM_API_KEY="你的 API Key"
+$env:LLM_API_URL="https://api.deepseek.com/chat/completions"
+$env:LLM_MODEL="deepseek-chat"
+python -m web.app
+```
+
+也支持使用 `DEEPSEEK_API_KEY` 作为 API Key，以及通过
+`LLM_API_BASE` 配置其他 OpenAI 兼容接口。`LLM_API_URL`、`LLM_MODEL`
+和 `LLM_TIMEOUT` 均为可选配置。
+
+植物档案数据库默认位于 `data/plants.db`，可通过 `PLANTS_DB_PATH`
+修改存储路径。
+
+本地植物档案说明：
+
+- 不需要登录，数据只保存在当前电脑的 SQLite 文件中
+- 支持土培/水培、浇水/换水、施肥、修剪、杀虫、换盆和营养液记录
+- 只有浇水或换水记录会重置下次养护时间
+- 成长相册保存文字和可选照片，按时间倒序展示
+- 建议养护时间用于本地展示和参考；当前不包含后台推送
+- `data/plants.db` 已加入 `.gitignore`，不会随代码提交
 
 返回格式：
 
@@ -392,10 +481,13 @@ Content-Type: multipart/form-data
 http://127.0.0.1:5000/
 ```
 
-也可以直接打开 `web/index.html`，页面仍会通过 CORS 请求本地预测接口。
+推荐通过 Flask 地址访问页面。若确实需要直接打开 `web/index.html`，必须先设置
+`$env:CORS_ORIGINS="null"` 并自行确认本地文件来源可信。
 
 页面支持：
 
+- 首页总览：识别主视觉、今日养护概览和四个快捷入口
+- 顶部统一导航：首页、智能识别、我的植物、养护提醒、花卉图鉴
 - 点击选择或拖拽上传花卉图片
 - 示例照片一键体验
 - 支持 Ctrl+V 粘贴剪贴板图片
@@ -404,11 +496,31 @@ http://127.0.0.1:5000/
 - 识别与重置操作
 - 主类别显示为“中文名称（英文名称）”
 - Top3 类别、百分比数值和进度条展示
+- 单张识别完成后，下方自动展开独立的“03 养护建议”模块并请求 `/care`
+- 养护建议优先使用本地资料，缺失时调用大模型
+- 养护建议失败时只显示模块内提示，不影响识别结果
+- 单张识别后可点击“添加到我的植物”，自动带入花卉名称和当前图片
+- 顶部提供“我的植物”和“养护提醒”入口
+- “我的植物”支持存活中、已归档两个标签，以及植物详情和历史打卡记录
+- “我的植物”顶部合并为“植物档案 / 养护提醒”两个主标签，档案内再切换存活/归档
+- 植物详情提供“养护记录 / 成长相册”两个内容标签和提醒设置入口
+- “养护提醒”支持查看超时或即将浇水植物，并直接完成浇水打卡
 - 显示全部 102 类花卉的英文名、拉丁学名、生长状态和生长习性卡片
 - 花卉图鉴弹窗支持按中文、英文或拉丁学名搜索，列表显示缩略图，详情显示大图和完整资料
 - 单张识别完成后可将结果导出为本地 PNG 结果卡片
 - 非图片、空文件、网络异常和服务端错误提示
-- 最终部署说明与默认收起的 exp0～exp4 对照实验表
+- 模型实验表与课程报告内容不占用前端主界面，保留在 README 和报告中
+
+## 自动化测试
+
+在 `flower_cls` 根目录执行：
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+测试使用临时 SQLite 文件，不会修改 `data/plants.db`。当前覆盖数据划分确定性、Top3 指标、
+图片格式与大小校验、植物接口 JSON 类型校验、水培换水文案、成长图片 MIME 和提醒时间边界。
 
 ## 可复现性说明
 
@@ -424,7 +536,8 @@ http://127.0.0.1:5000/
 
 - 当前采用固定种子的 70/15/15 自定义分层划分，与 Flowers102 官方 1020/1020/6149 划分不同，因此准确率不能直接与论文结果比较。
 - 单个 ResNet18 在测试集上仍有少量错误，错误主要集中在花瓣形状或颜色相近的类别。
-- 当前后端只做花卉分类，不包含非花卉拒识或置信度校准。
+- 花卉分类模型只在 Flowers102 的 102 类中选最相似类别，不包含非花卉拒识或置信度校准。
 - 当前部署模型为 exp2 + exp4 两模型集成，后续可继续比较多随机种子或 TTA 方案。
 - 花种扩展资料已覆盖 Flowers102 全部 102 类；资料用于课程展示和辅助认知，正式应用前仍建议核对专业植物学资料。
 - `web/static/atlas/` 中每类一张缩略图取自 Flowers102 数据集，仅用于课程项目展示，不代表额外标注数据。
+- 植物提醒为本机页面提醒，尚未实现关闭浏览器后的后台推送通知。
